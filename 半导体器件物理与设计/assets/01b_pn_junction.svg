@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 540" width="3420" height="1620">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .h1 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #475569; }
+      .lbl { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12.5px; font-weight: 600; fill: #1e293b; }
+      .small { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #334155; }
+      .math { font-family: "Times New Roman", serif; font-size: 13px; font-style: italic; font-weight: 700; fill: #0f172a; }
+      .pzone { fill: #fce7f3; stroke: #db2777; stroke-width: 1.4; }
+      .nzone { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.4; }
+      .dep { fill: #fef9c3; stroke: #eab308; stroke-width: 1.4; stroke-dasharray: 4 3; }
+      .ef { stroke: #f59e0b; stroke-width: 1.8; stroke-dasharray: 6 4; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1140" height="540"/>
+
+  <!-- ==================== PANEL 1: Equilibrium + Poisson Integration ==================== -->
+  <rect class="card" x="16" y="16" width="548" height="508"/>
+  <text class="h1" x="34" y="44">一、无偏压热平衡：耗尽层形成 + 泊松方程两次积分</text>
+  <text class="sub" x="34" y="64">故意画成不对称掺杂 (N_a &gt; N_d)：浓的一侧薄，淡的一侧厚，正负面积相等！</text>
+
+  <!-- Vertical alignment guide lines for -xp, 0, xn -->
+  <!-- x = 235 (-xp), x = 285 (0), x = 395 (xn) -->
+  <g stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4">
+    <line x1="235" y1="86" x2="235" y2="494"/>
+    <line x1="285" y1="86" x2="285" y2="494"/>
+    <line x1="395" y1="86" x2="395" y2="494"/>
+  </g>
+  <text class="math" x="220" y="510">−x_p</text>
+  <text class="math" x="281" y="510">0</text>
+  <text class="math" x="387" y="510">+x_n</text>
+
+  <!-- Top block: PN physical structure -->
+  <rect class="pzone" x="80" y="92" width="155" height="74"/>
+  <rect class="dep" x="235" y="92" width="160" height="74"/>
+  <rect class="nzone" x="395" y="92" width="145" height="74"/>
+  <line x1="285" y1="92" x2="285" y2="166" stroke="#64748b" stroke-width="1.5"/>
+
+  <text class="lbl" x="108" y="114" fill="#be185d">P 型中性区</text>
+  <text class="small" x="102" y="132" fill="#9d174d">多子: 空穴(高浓N_a)</text>
+  <text class="lbl" x="424" y="114" fill="#1d4ed8">N 型中性区</text>
+  <text class="small" x="412" y="132" fill="#1e40af">多子: 电子(低浓N_d)</text>
+
+  <!-- Fixed ions in depletion region -->
+  <g font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <!-- P side negative ions (dense, narrow) -->
+    <circle cx="248" cy="112" r="8" fill="#fecdd3" stroke="#e11d48"/><text x="248" y="117" fill="#be123c">−</text>
+    <circle cx="268" cy="112" r="8" fill="#fecdd3" stroke="#e11d48"/><text x="268" y="117" fill="#be123c">−</text>
+    <circle cx="248" cy="132" r="8" fill="#fecdd3" stroke="#e11d48"/><text x="248" y="137" fill="#be123c">−</text>
+    <circle cx="268" cy="132" r="8" fill="#fecdd3" stroke="#e11d48"/><text x="268" y="137" fill="#be123c">−</text>
+    <circle cx="248" cy="152" r="8" fill="#fecdd3" stroke="#e11d48"/><text x="248" y="157" fill="#be123c">−</text>
+    <circle cx="268" cy="152" r="8" fill="#fecdd3" stroke="#e11d48"/><text x="268" y="157" fill="#be123c">−</text>
+    <!-- N side positive ions (sparse, wide) -->
+    <circle cx="305" cy="116" r="8" fill="#bfdbfe" stroke="#2563eb"/><text x="305" y="121" fill="#1d4ed8">+</text>
+    <circle cx="340" cy="116" r="8" fill="#bfdbfe" stroke="#2563eb"/><text x="340" y="121" fill="#1d4ed8">+</text>
+    <circle cx="375" cy="116" r="8" fill="#bfdbfe" stroke="#2563eb"/><text x="375" y="121" fill="#1d4ed8">+</text>
+    <circle cx="305" cy="148" r="8" fill="#bfdbfe" stroke="#2563eb"/><text x="305" y="153" fill="#1d4ed8">+</text>
+    <circle cx="340" cy="148" r="8" fill="#bfdbfe" stroke="#2563eb"/><text x="340" y="153" fill="#1d4ed8">+</text>
+    <circle cx="375" cy="148" r="8" fill="#bfdbfe" stroke="#2563eb"/><text x="375" y="153" fill="#1d4ed8">+</text>
+  </g>
+
+  <!-- Internal E field arrow (N -> P) -->
+  <line x1="365" y1="180" x2="255" y2="180" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+  <text class="lbl" x="268" y="196" fill="#b45309">内建电场 E (N → P)</text>
+  <!-- Diffusion vs Drift note -->
+  <text class="small" x="80" y="185" fill="#dc2626">多子扩散 → (使W展宽)</text>
+  <text class="small" x="408" y="185" fill="#2563eb">← 少子漂移 (使W变窄)</text>
+
+  <!-- Plot 1: Charge density rho(x) -->
+  <g transform="translate(0, 212)">
+    <text class="lbl" x="24" y="22">① 电荷</text>
+    <text class="math" x="30" y="40">ρ(x)</text>
+    <!-- x-axis -->
+    <line x1="76" y1="36" x2="546" y2="36" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+    <!-- +qNd box on N side (lower height, wider) -->
+    <rect x="285" y="10" width="110" height="26" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.8"/>
+    <text class="small" x="318" y="27" fill="#1d4ed8">+qN_d</text>
+    <!-- -qNa box on P side (taller, narrower, SAME AREA!) -->
+    <rect x="235" y="36" width="50" height="57" fill="#fecdd3" stroke="#e11d48" stroke-width="1.8"/>
+    <text class="small" x="241" y="69" fill="#be123c">−qN_a</text>
+    <!-- Equal area callout -->
+    <text class="small" x="406" y="26" fill="#0f766e">电荷守恒 (面积等):</text>
+    <text class="lbl" x="406" y="44" fill="#0f766e">N_a · x_p = N_d · x_n</text>
+  </g>
+
+  <!-- Plot 2: Electric Field E(x) -->
+  <g transform="translate(0, 318)">
+    <text class="lbl" x="24" y="24">② 电场</text>
+    <text class="math" x="30" y="42">E(x)</text>
+    <text class="small" x="22" y="60" fill="#64748b">(积分一次)</text>
+    <!-- x-axis -->
+    <line x1="76" y1="14" x2="546" y2="14" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+    <!-- Triangle E(x) <= 0 -->
+    <polygon points="235,14 285,78 395,14" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+    <circle cx="285" cy="78" r="4" fill="#dc2626"/>
+    <text class="small" x="295" y="80" fill="#b91c1c">最大电场 E_m = −qN_a x_p / ε_s</text>
+    <text class="small" x="92" y="34" fill="#64748b">中性区 E = 0</text>
+    <text class="small" x="415" y="34" fill="#64748b">中性区 E = 0</text>
+    <text class="small" x="406" y="54" fill="#b45309">三角形面积 = 总压降 ψ₀</text>
+  </g>
+
+  <!-- Plot 3: Potential psi(x) -->
+  <g transform="translate(0, 412)">
+    <text class="lbl" x="24" y="28">③ 电势</text>
+    <text class="math" x="30" y="46">ψ(x)</text>
+    <text class="small" x="22" y="64" fill="#64748b">(再积一次)</text>
+    <!-- x-axis -->
+    <line x1="76" y1="68" x2="546" y2="68" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+    <!-- Potential curve: 0 on P neutral, parabolic rise, flat psi0 on N neutral -->
+    <path d="M 80 68 L 235 68 Q 262 68 285 48 Q 332 12 395 12 L 538 12" fill="none" stroke="#059669" stroke-width="2.8"/>
+    <line x1="468" y1="66" x2="468" y2="14" stroke="#059669" stroke-width="1.8" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+    <text class="lbl" x="476" y="44" fill="#047857">内建电势差 ψ₀</text>
+    <text class="small" x="92" y="58" fill="#64748b">取 ψ = 0 (无压降)</text>
+    <text class="small" x="402" y="28" fill="#047857">全降在耗尽区！</text>
+  </g>
+
+  <!-- ==================== PANEL 2: Band Bending + Forward/Reverse Bias ==================== -->
+  <rect class="card" x="580" y="16" width="544" height="508"/>
+  <text class="h1" x="598" y="44">二、能带怎么弯？以及正偏导通 vs 反偏截止</text>
+  <text class="sub" x="598" y="64">核心机制：热平衡拉平 E_F；外电压直接改「势垒高度」与「耗尽层宽度 W」</text>
+
+  <!-- Top sub-panel: Equilibrium Energy Band -->
+  <g transform="translate(598, 84)">
+    <rect x="0" y="0" width="508" height="148" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text class="lbl" x="12" y="20">1. 热平衡能带图：E_F 拉平 → P 区整体抬高、N 区整体压低</text>
+    <!-- P band (higher) curving down to N band (lower) -->
+    <!-- Ec -->
+    <path d="M 24 44 L 160 44 C 210 44 240 82 290 82 L 420 82" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+    <!-- Ev -->
+    <path d="M 24 94 L 160 94 C 210 94 240 132 290 132 L 420 132" fill="none" stroke="#db2777" stroke-width="2.4"/>
+    <!-- EF flat -->
+    <line class="ef" x1="20" y1="88" x2="424" y2="88"/>
+    <text class="math" x="428" y="92" fill="#b45309">E_F (拉平)</text>
+    <text class="math" x="8" y="48" fill="#1d4ed8">E_c</text>
+    <text class="math" x="8" y="98" fill="#be185d">E_v</text>
+    <!-- Barrier height q*psi0 -->
+    <line x1="365" y1="44" x2="365" y2="82" stroke="#059669" stroke-width="1.8" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+    <line x1="160" y1="44" x2="375" y2="44" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+    <text class="lbl" x="374" y="67" fill="#047857">势垒 qψ₀</text>
+    <text class="small" x="40" y="72" fill="#be185d">P 区 (E_F 贴近 E_v)</text>
+    <text class="small" x="300" y="114" fill="#1d4ed8">N 区 (E_F 贴近 E_c)</text>
+    <!-- Animated balanced arrows -->
+    <text class="small" x="180" y="34" fill="#475569">扩散 = 漂移 (净电流 = 0)</text>
+  </g>
+
+  <!-- Bottom Left: Forward Bias -->
+  <g transform="translate(598, 248)">
+    <rect x="0" y="0" width="246" height="258" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+    <text class="lbl" x="12" y="24" fill="#065f46">2. 正向偏置 (P接正, N接负)</text>
+    <text class="small" x="12" y="42" fill="#047857">外电场 反向 抵消内电场 → 导通!</text>
+
+    <!-- Narrow depletion diagram -->
+    <rect class="pzone" x="18" y="56" width="90" height="54"/>
+    <rect class="dep" x="108" y="56" width="30" height="54"/>
+    <rect class="nzone" x="138" y="56" width="90" height="54"/>
+    <text class="lbl" x="50" y="88" fill="#be185d">P (+)</text>
+    <text class="lbl" x="168" y="88" fill="#1d4ed8">N (−)</text>
+    <text class="small" x="102" y="124" fill="#b45309">W 变窄</text>
+
+    <!-- Animated big diffusion current dots -->
+    <circle cx="40" cy="70" r="4.5" fill="#dc2626">
+      <animate attributeName="cx" values="35;210" dur="1.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="200" cy="96" r="4.5" fill="#2563eb">
+      <animate attributeName="cx" values="210;35" dur="1.4s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Lowered barrier band sketch -->
+    <path d="M 24 150 L 94 150 C 112 150 132 164 150 164 L 222 164" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+    <path d="M 24 184 L 94 184 C 112 184 132 198 150 198 L 222 198" fill="none" stroke="#db2777" stroke-width="2.2"/>
+    <text class="small" x="116" y="146" fill="#047857">势垒降为 q(ψ₀−U)</text>
+
+    <text class="small" x="14" y="220" fill="#065f46">• 扩散 ≫ 漂移 (多子洪流通过)</text>
+    <text class="small" x="14" y="238" fill="#065f46">• 正向电流按指数暴涨</text>
+    <text class="small" x="14" y="252" fill="#065f46">• 表现为很小的电阻</text>
+  </g>
+
+  <!-- Bottom Right: Reverse Bias -->
+  <g transform="translate(860, 248)">
+    <rect x="0" y="0" width="246" height="258" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.6"/>
+    <text class="lbl" x="12" y="24" fill="#991b1b">3. 反向偏置 (N接正, P接负)</text>
+    <text class="small" x="12" y="42" fill="#b91c1c">外电场 同向 加强内电场 → 截止!</text>
+
+    <!-- Wide depletion diagram -->
+    <rect class="pzone" x="18" y="56" width="52" height="54"/>
+    <rect class="dep" x="70" y="56" width="106" height="54"/>
+    <rect class="nzone" x="176" y="56" width="52" height="54"/>
+    <text class="lbl" x="28" y="88" fill="#be185d">P (−)</text>
+    <text class="lbl" x="184" y="88" fill="#1d4ed8">N (+)</text>
+    <text class="small" x="98" y="124" fill="#b45309">W 大幅变宽</text>
+
+    <!-- Tiny slow minority drift dot -->
+    <circle cx="150" cy="83" r="3.5" fill="#dc2626" opacity="0.8">
+      <animate attributeName="cx" values="185;60" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Raised barrier band sketch -->
+    <path d="M 24 140 L 66 140 C 105 140 135 190 176 190 L 222 190" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+    <path d="M 24 168 L 66 168 C 105 168 135 206 176 206 L 222 206" fill="none" stroke="#db2777" stroke-width="2.2"/>
+    <text class="small" x="114" y="144" fill="#b91c1c">势垒抬高 q(ψ₀+U)</text>
+
+    <text class="small" x="14" y="220" fill="#991b1b">• 扩散被掐死，仅剩少子漂移</text>
+    <text class="small" x="14" y="238" fill="#991b1b">• 反向饱和电流 I_S 极小且恒定</text>
+    <text class="small" x="14" y="252" fill="#991b1b">• 表现为几百 kΩ 以上大电阻</text>
+  </g>
+</svg>

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 460" width="3420" height="1380">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .h1 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .h2 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #475569; }
+      .lbl { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 600; fill: #1e293b; }
+      .small { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #334155; }
+      .math { font-family: "Times New Roman", serif; font-size: 13.5px; font-style: italic; font-weight: 700; fill: #0f172a; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1140" height="460"/>
+
+  <!-- ==================== PANEL 1: Elastic vs Inelastic ==================== -->
+  <rect class="card" x="16" y="16" width="320" height="428"/>
+  <text class="h1" x="34" y="44">一、弹性 vs 非弹性 (滞回环)</text>
+  <text class="sub" x="34" y="64">核心判据：卸载是否原路返回、有无残余变形</text>
+
+  <!-- Top graph: Linear Elastic -->
+  <g transform="translate(40, 84)">
+    <rect x="0" y="0" width="272" height="162" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <text class="h2" x="12" y="22" fill="#047857">线弹性 (习题 1、10(1))</text>
+    <line x1="36" y1="136" x2="236" y2="136" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+    <line x1="36" y1="136" x2="36" y2="34" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+    <text class="math" x="22" y="42">σ</text><text class="math" x="234" y="152">ε</text>
+    <line x1="36" y1="136" x2="188" y2="48" stroke="#059669" stroke-width="3"/>
+    <!-- Animated dot moving back and forth along exact same line -->
+    <circle cx="36" cy="136" r="5" fill="#059669">
+      <animate attributeName="cx" values="36;188;36" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="136;48;136" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <text class="small" x="136" y="106" fill="#065f46">加载/卸载完全重合</text>
+    <text class="small" x="136" y="124" fill="#065f46">无滞回、无残余变形</text>
+  </g>
+
+  <!-- Bottom graph: Inelastic / Hysteresis -->
+  <g transform="translate(40, 260)">
+    <rect x="0" y="0" width="272" height="164" rx="8" fill="#fef2f2" stroke="#f87171"/>
+    <text class="h2" x="12" y="22" fill="#b91c1c">非弹性 (滞回线 + 能量耗散)</text>
+    <line x1="36" y1="136" x2="236" y2="136" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+    <line x1="36" y1="136" x2="36" y2="34" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+    <text class="math" x="22" y="42">σ</text><text class="math" x="234" y="152">ε</text>
+    <!-- Hysteresis loop -->
+    <path d="M 36 136 Q 82 64 186 48 Q 146 114 36 136 Z" fill="#fecaca" fill-opacity="0.6" stroke="#dc2626" stroke-width="2.2"/>
+    <text class="small" x="62" y="68" fill="#b91c1c">加载 ↗</text>
+    <text class="small" x="148" y="110" fill="#991b1b">↙ 卸载</text>
+    <text class="small" x="88" y="96" fill="#991b1b" font-weight="700">滞回环</text>
+    <text class="small" x="48" y="154" fill="#991b1b">路径不重合 → 环面积 = 耗散能量</text>
+  </g>
+
+  <!-- ==================== PANEL 2: 3D Superposition for Generalized Hooke's Law ==================== -->
+  <rect class="card" x="352" y="16" width="436" height="428"/>
+  <text class="h1" x="370" y="44">二、叠加法推导三向胡克定律 (习题 9 &amp; 15)</text>
+  <text class="sub" x="370" y="64">x 方向总伸长 = σ_x 直接拉长 + σ_y 扯瘦 + σ_z 扯瘦</text>
+
+  <!-- Row 1: sigma_x alone -->
+  <g transform="translate(370, 84)">
+    <rect x="0" y="0" width="400" height="84" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <!-- Cube stretched along x -->
+    <rect x="44" y="24" width="44" height="36" fill="none" stroke="#94a3b8" stroke-dasharray="3 2"/>
+    <rect x="34" y="28" width="64" height="28" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.8"/>
+    <line x1="98" y1="42" x2="122" y2="42" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+    <line x1="34" y1="42" x2="10" y2="42" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+    <text class="lbl" x="136" y="30" fill="#1d4ed8">① 仅受 σ_x 拉伸（正向拉长）</text>
+    <text class="math" x="136" y="54">ε'_x = + σ_x / E</text>
+    <text class="small" x="136" y="72" fill="#475569">按杨氏模量 E 的定义直接伸长</text>
+  </g>
+
+  <!-- Row 2: sigma_y alone -->
+  <g transform="translate(370, 178)">
+    <rect x="0" y="0" width="400" height="84" rx="8" fill="#fdf2f8" stroke="#f9a8d4"/>
+    <!-- Cube stretched along y -> shrinks along x -->
+    <rect x="44" y="24" width="44" height="36" fill="none" stroke="#94a3b8" stroke-dasharray="3 2"/>
+    <rect x="50" y="14" width="32" height="56" fill="#fbcfe8" stroke="#db2777" stroke-width="1.8"/>
+    <line x1="66" y1="14" x2="66" y2="2" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+    <line x1="66" y1="70" x2="66" y2="82" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+    <text class="lbl" x="136" y="30" fill="#be185d">② 仅受 σ_y 拉伸（横向泊松收缩！）</text>
+    <text class="math" x="136" y="54">ε''_x = −ν · ε_y = −ν (σ_y / E)</text>
+    <text class="small" x="136" y="72" fill="#475569">竖着拉长 → 横向(x方向)变瘦缩短</text>
+  </g>
+
+  <!-- Row 3: sigma_z alone -->
+  <g transform="translate(370, 272)">
+    <rect x="0" y="0" width="400" height="84" rx="8" fill="#fdf2f8" stroke="#f9a8d4"/>
+    <!-- Cube stretched along z (out of plane) -> shrinks along x -->
+    <rect x="44" y="24" width="44" height="36" fill="none" stroke="#94a3b8" stroke-dasharray="3 2"/>
+    <rect x="50" y="28" width="32" height="28" fill="#fbcfe8" stroke="#db2777" stroke-width="1.8"/>
+    <circle cx="66" cy="42" r="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+    <circle cx="66" cy="42" r="2" fill="#dc2626"/>
+    <text class="small" x="86" y="46" fill="#dc2626">σ_z (向外拉)</text>
+    <text class="lbl" x="136" y="30" fill="#be185d">③ 仅受 σ_z 拉伸（同理泊松收缩！）</text>
+    <text class="math" x="136" y="54">ε'''_x = −ν · ε_z = −ν (σ_z / E)</text>
+    <text class="small" x="136" y="72" fill="#475569">垂直纸面拉长 → x方向同样变瘦缩短</text>
+  </g>
+
+  <!-- Final Formula Box -->
+  <rect x="370" y="368" width="400" height="58" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text class="lbl" x="384" y="390" fill="#047857">线弹性叠加：ε_x = ε'_x + ε''_x + ε'''_x</text>
+  <text class="math" x="384" y="414" fill="#065f46">E · ε_x = σ_x − ν (σ_y + σ_z)   (y, z 轮换同理)</text>
+
+  <!-- ==================== PANEL 3: Strain Energy W vs Complementary Wc ==================== -->
+  <rect class="card" x="804" y="16" width="320" height="428"/>
+  <text class="h1" x="822" y="44">三、应变能 W 与余能 W_c</text>
+  <text class="sub" x="822" y="64">矩形总面积 σε = W(下方) + W_c(左侧)</text>
+
+  <!-- Nonlinear general case -->
+  <g transform="translate(828, 84)">
+    <rect x="0" y="0" width="272" height="162" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text class="h2" x="12" y="22">一般非线性弹性 (W ≠ W_c)</text>
+    <line x1="38" y1="138" x2="236" y2="138" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+    <line x1="38" y1="138" x2="38" y2="34" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+    <text class="math" x="22" y="42">σ</text><text class="math" x="234" y="152">ε</text>
+    <!-- Rectangle outline -->
+    <rect x="38" y="48" width="160" height="90" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <!-- W_c region (top-left of curve) -->
+    <path d="M 38 48 L 198 48 Q 100 58 38 138 Z" fill="#fecdd3" fill-opacity="0.75"/>
+    <!-- W region (bottom-right of curve) -->
+    <path d="M 38 138 Q 100 58 198 48 L 198 138 Z" fill="#bfdbfe" fill-opacity="0.75"/>
+    <path d="M 38 138 Q 100 58 198 48" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+    <text class="math" x="62" y="76" fill="#be123c">W_c = ∫ε dσ</text>
+    <text class="math" x="116" y="120" fill="#1d4ed8">W = ∫σ dε</text>
+  </g>
+
+  <!-- Linear elastic case (Q10(6)!) -->
+  <g transform="translate(828, 260)">
+    <rect x="0" y="0" width="272" height="164" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+    <text class="h2" x="12" y="22" fill="#a16207">线弹性特例 (习题 10(6) 必考!)</text>
+    <line x1="38" y1="126" x2="236" y2="126" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+    <line x1="38" y1="126" x2="38" y2="34" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+    <text class="math" x="22" y="42">σ</text><text class="math" x="234" y="138">ε</text>
+    <!-- Two congruent triangles! -->
+    <polygon points="38,44 198,44 38,126" fill="#fecdd3" fill-opacity="0.75"/>
+    <polygon points="38,126 198,44 198,126" fill="#bfdbfe" fill-opacity="0.75"/>
+    <line x1="38" y1="126" x2="198" y2="44" stroke="#0f172a" stroke-width="2.4"/>
+    <text class="lbl" x="56" y="72" fill="#be123c">W_c</text>
+    <text class="lbl" x="148" y="108" fill="#1d4ed8">W</text>
+    <text class="lbl" x="14" y="150" fill="#a16207">两三角形全等：W_c = W = ½ σε</text>
+  </g>
+</svg>

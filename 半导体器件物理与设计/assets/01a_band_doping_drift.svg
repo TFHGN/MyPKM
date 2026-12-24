@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" width="3240" height="1260">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+      .title { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12.5px; fill: #475569; }
+      .lbl { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 600; fill: #1e293b; }
+      .math { font-family: "Times New Roman", serif; font-size: 13px; font-style: italic; fill: #1e293b; }
+      .cb { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.5; }
+      .vb { fill: #fce7f3; stroke: #db2777; stroke-width: 1.5; }
+      .ef { stroke: #f59e0b; stroke-width: 1.8; stroke-dasharray: 6 4; }
+      .ed { stroke: #0284c7; stroke-width: 1.8; stroke-dasharray: 4 3; }
+      .ea { stroke: #e11d48; stroke-width: 1.8; stroke-dasharray: 4 3; }
+      .elec { fill: #2563eb; stroke: #ffffff; stroke-width: 1.2; }
+      .hole { fill: #ffffff; stroke: #dc2626; stroke-width: 2; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1080" height="420"/>
+
+  <!-- Panel 1: Direct vs Indirect Bandgap -->
+  <rect class="card" x="16" y="16" width="336" height="388"/>
+  <text class="title" x="34" y="44">1. 直接带隙 vs 间接带隙 (E-k 图)</text>
+  <text class="sub" x="34" y="64">导带底与价带顶是否在 k 空间对齐</text>
+
+  <!-- Direct Bandgap -->
+  <g transform="translate(36, 90)">
+    <text class="lbl" x="16" y="14" fill="#0f766e">直接带隙 (GaAs / GaN)</text>
+    <!-- Axes -->
+    <line x1="72" y1="210" x2="72" y2="30" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+    <line x1="12" y1="196" x2="132" y2="196" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+    <text class="math" x="78" y="38">E</text>
+    <text class="math" x="124" y="212">k</text>
+    <!-- Conduction Band parabola -->
+    <path d="M 30 50 Q 72 118 114 50" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    <!-- Valence Band parabola -->
+    <path d="M 30 202 Q 72 134 114 202" fill="none" stroke="#db2777" stroke-width="2.5"/>
+    <!-- Vertical transition -->
+    <line x1="72" y1="92" x2="72" y2="160" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+    <circle class="elec" cx="72" cy="84" r="5">
+      <animate attributeName="cy" values="84;166;84" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle class="hole" cx="72" cy="168" r="5"/>
+    <!-- Photon wavy arrow -->
+    <path d="M 80 124 q 6 -6 12 0 t 12 0" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+    <text class="sub" x="80" y="114" fill="#b45309">直接发光 hν</text>
+    <text class="sub" x="10" y="238">动量不变，效率高</text>
+    <text class="sub" x="10" y="256">→ 适合 LED / 激光器</text>
+  </g>
+
+  <!-- Indirect Bandgap -->
+  <g transform="translate(190, 90)">
+    <text class="lbl" x="16" y="14" fill="#b45309">间接带隙 (Si / Ge)</text>
+    <!-- Axes -->
+    <line x1="46" y1="210" x2="46" y2="30" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+    <line x1="10" y1="196" x2="138" y2="196" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+    <text class="math" x="52" y="38">E</text>
+    <text class="math" x="130" y="212">k</text>
+    <!-- Conduction Band shifted right -->
+    <path d="M 60 50 Q 98 118 136 50" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    <!-- Valence Band at k=0 -->
+    <path d="M 10 202 Q 46 134 82 202" fill="none" stroke="#db2777" stroke-width="2.5"/>
+    <!-- Indirect transition: phonon horizontal + photon vertical -->
+    <line x1="98" y1="84" x2="50" y2="84" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+    <line x1="46" y1="88" x2="46" y2="160" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+    <text class="sub" x="54" y="76">需声子 Δk</text>
+    <circle class="elec" cx="98" cy="84" r="5"/>
+    <circle class="hole" cx="46" cy="168" r="5"/>
+    <text class="sub" x="8" y="238">能量 + 动量都要变</text>
+    <text class="sub" x="8" y="256">→ 需声子协助，发光差</text>
+  </g>
+
+  <!-- Panel 2: Doping Energy Bands -->
+  <rect class="card" x="368" y="16" width="344" height="388"/>
+  <text class="title" x="386" y="44">2. 本征 vs N型(施主) vs P型(受主)</text>
+  <text class="sub" x="386" y="64">掺杂在禁带边缘引入杂质能级，移动费米能级 E_F</text>
+
+  <!-- Intrinsic -->
+  <g transform="translate(386, 92)">
+    <text class="lbl" x="16" y="14">本征 (i-Si)</text>
+    <rect class="cb" x="8" y="28" width="84" height="44"/>
+    <text class="lbl" x="36" y="54" fill="#1d4ed8">导带</text>
+    <line class="ef" x1="4" y1="120" x2="96" y2="120"/>
+    <text class="math" x="36" y="114" fill="#b45309">E_F = E_i</text>
+    <rect class="vb" x="8" y="168" width="84" height="44"/>
+    <text class="lbl" x="36" y="194" fill="#be185d">价带</text>
+    <!-- 1 e-h pair -->
+    <circle class="elec" cx="50" cy="64" r="4.5"/>
+    <circle class="hole" cx="50" cy="176" r="4.5"/>
+    <text class="sub" x="16" y="236">n = p = n_i</text>
+    <text class="sub" x="8" y="254">室温 1.5×10¹⁰/cm³</text>
+  </g>
+
+  <!-- N-type -->
+  <g transform="translate(496, 92)">
+    <text class="lbl" x="10" y="14" fill="#1d4ed8">N型 (掺5价P/As)</text>
+    <rect class="cb" x="8" y="28" width="84" height="44"/>
+    <line class="ef" x1="4" y1="84" x2="96" y2="84"/>
+    <text class="math" x="70" y="80" fill="#b45309">E_F↑</text>
+    <line class="ed" x1="8" y1="96" x2="92" y2="96"/>
+    <text class="math" x="10" y="111" fill="#0369a1">E_D (施主)</text>
+    <rect class="vb" x="8" y="168" width="84" height="44"/>
+    <!-- Many electrons excited from E_D to CB -->
+    <circle class="elec" cx="24" cy="62" r="4.5"/>
+    <circle class="elec" cx="42" cy="62" r="4.5"/>
+    <circle class="elec" cx="60" cy="62" r="4.5"/>
+    <circle class="elec" cx="78" cy="62" r="4.5"/>
+    <line x1="50" y1="94" x2="50" y2="74" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+    <text class="sub" x="12" y="132" fill="#0369a1">只需 ~0.03 eV</text>
+    <text class="sub" x="12" y="148" fill="#0369a1">留下固定正离子+</text>
+    <circle class="hole" cx="50" cy="176" r="4.5"/>
+    <text class="sub" x="12" y="236">多子: n₀ ≈ N_d</text>
+    <text class="sub" x="12" y="254">少子: p₀ = n_i²/N_d</text>
+  </g>
+
+  <!-- P-type -->
+  <g transform="translate(606, 92)">
+    <text class="lbl" x="10" y="14" fill="#be185d">P型 (掺3价B/In)</text>
+    <rect class="cb" x="8" y="28" width="84" height="44"/>
+    <line class="ea" x1="8" y1="146" x2="92" y2="146"/>
+    <text class="math" x="10" y="140" fill="#be123c">E_A (受主)</text>
+    <line class="ef" x1="4" y1="158" x2="96" y2="158"/>
+    <text class="math" x="68" y="155" fill="#b45309">E_F↓</text>
+    <rect class="vb" x="8" y="168" width="84" height="44"/>
+    <!-- Many holes in VB -->
+    <circle class="elec" cx="50" cy="62" r="4.5"/>
+    <circle class="hole" cx="24" cy="176" r="4.5"/>
+    <circle class="hole" cx="42" cy="176" r="4.5"/>
+    <circle class="hole" cx="60" cy="176" r="4.5"/>
+    <circle class="hole" cx="78" cy="176" r="4.5"/>
+    <line x1="50" y1="168" x2="50" y2="148" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-red)"/>
+    <text class="sub" x="12" y="106" fill="#be123c">抢走价带电子</text>
+    <text class="sub" x="12" y="122" fill="#be123c">留下固定负离子−</text>
+    <text class="sub" x="12" y="236">多子: p₀ ≈ N_a</text>
+    <text class="sub" x="12" y="254">少子: n₀ = n_i²/N_a</text>
+  </g>
+
+  <!-- Panel 3: Drift & Current Addition -->
+  <rect class="card" x="728" y="16" width="336" height="388"/>
+  <text class="title" x="746" y="44">3. 外电场下漂移与电流叠加</text>
+  <text class="sub" x="746" y="64">异号载流子反向跑 → 产生同向电流！</text>
+
+  <!-- Electric Field E -->
+  <g transform="translate(756, 92)">
+    <text class="lbl" x="95" y="14" fill="#d97706">外电场 E 方向</text>
+    <line x1="20" y1="24" x2="260" y2="24" stroke="#d97706" stroke-width="3" marker-end="url(#arr-amber)"/>
+
+    <!-- Semiconductor bar -->
+    <rect x="16" y="48" width="248" height="156" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+    <!-- + and - plates -->
+    <text class="title" x="0" y="132" fill="#dc2626">+</text>
+    <text class="title" x="272" y="132" fill="#2563eb">−</text>
+
+    <!-- Electron row (moves left) -->
+    <text class="lbl" x="28" y="74" fill="#1d4ed8">导带自由电子 (−q)：逆电场向左跑</text>
+    <g>
+      <circle class="elec" cx="220" cy="96" r="7">
+        <animate attributeName="cx" values="235;45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <line x1="200" y1="96" x2="100" y2="96" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+      <text class="sub" x="120" y="114" fill="#1d4ed8">v_n = −μ_n E</text>
+    </g>
+
+    <!-- Hole row (moves right) -->
+    <text class="lbl" x="28" y="146" fill="#dc2626">价带空穴 (+q)：顺电场向右跑</text>
+    <g>
+      <circle class="hole" cx="60" cy="168" r="7">
+        <animate attributeName="cx" values="45;235" dur="3.4s" repeatCount="indefinite"/>
+      </circle>
+      <line x1="80" y1="168" x2="180" y2="168" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+      <text class="sub" x="115" y="186" fill="#dc2626">v_p = +μ_p E</text>
+    </g>
+
+    <!-- Current summary -->
+    <rect x="16" y="218" width="248" height="72" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+    <text class="lbl" x="28" y="240" fill="#065f46">负电荷向左 ≡ 等效正电流向右 (J_n →)</text>
+    <text class="lbl" x="28" y="260" fill="#065f46">正电荷向右 ≡ 正电流向右 (J_p →)</text>
+    <text class="lbl" x="28" y="280" fill="#047857">总电导率：σ = q(n·μ_n + p·μ_p)</text>
+  </g>
+</svg>

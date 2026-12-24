@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 540" width="3420" height="1620">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .h1 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .h2 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #475569; }
+      .lbl { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 600; fill: #1e293b; }
+      .small { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #334155; }
+      .math { font-family: "Times New Roman", serif; font-size: 13px; font-style: italic; font-weight: 700; fill: #0f172a; }
+      .gate { fill: #94a3b8; stroke: #475569; stroke-width: 1.4; }
+      .oxide { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.3; }
+      .psub { fill: #fce7f3; stroke: #db2777; stroke-width: 1.4; }
+      .nplus { fill: #60a5fa; stroke: #1d4ed8; stroke-width: 1.4; }
+      .dep { fill: #fef9c3; stroke: #eab308; stroke-width: 1.2; stroke-dasharray: 4 2; }
+      .chan { fill: #2563eb; opacity: 0.85; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1140" height="540"/>
+
+  <!-- ==================== PANEL 1: MIS 3 Stages ==================== -->
+  <rect class="card" x="16" y="16" width="548" height="508"/>
+  <text class="h1" x="34" y="44">一、栅压 V_G 建沟道三部曲 (以 P 型衬底 NMOS 为例)</text>
+  <text class="sub" x="34" y="64">靠中间隔着绝缘层 SiO₂ 的电场“隔空吸/斥电荷”，把 P 衬底表面反成 N 沟道！</text>
+
+  <!-- Stage 1: Accumulation -->
+  <g transform="translate(34, 84)">
+    <rect x="0" y="0" width="512" height="128" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text class="h2" x="12" y="22" fill="#be185d">1. 积累 (V_G &lt; 0) —— 吸来一堆空穴，不通</text>
+    <!-- Stack -->
+    <rect class="gate" x="16" y="34" width="150" height="18"/>
+    <text class="small" x="50" y="47" fill="#fff">金属/多晶硅栅 (−)</text>
+    <rect class="oxide" x="16" y="52" width="150" height="14"/>
+    <text class="small" x="62" y="63" fill="#0369a1">SiO₂ 绝缘层</text>
+    <rect class="psub" x="16" y="66" width="150" height="52"/>
+    <!-- Accumulated holes at top of P -->
+    <g fill="#dc2626" font-size="11" font-weight="700">
+      <text x="26" y="79">+ + + + + + + +</text>
+    </g>
+    <text class="small" x="56" y="102" fill="#9d174d">P 型衬底 (多子空穴)</text>
+    <!-- Explanation -->
+    <text class="lbl" x="186" y="52">发生了什么？</text>
+    <text class="small" x="186" y="72">• 栅极带负电 → 把 P 衬底里的多子(空穴)吸到表面聚集</text>
+    <text class="small" x="186" y="92">• 表面依然是 P 型，左右两个 N⁺ 源/漏之间彻底隔断</text>
+    <text class="small" x="186" y="112" fill="#64748b">• 状态：关闭，无导电沟道</text>
+  </g>
+
+  <!-- Stage 2: Depletion -->
+  <g transform="translate(34, 224)">
+    <rect x="0" y="0" width="512" height="128" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text class="h2" x="12" y="22" fill="#b45309">2. 耗尽 (0 &lt; V_G &lt; V_T) —— 赶跑空穴，露出固定负离子</text>
+    <!-- Stack -->
+    <rect class="gate" x="16" y="34" width="150" height="18"/>
+    <text class="small" x="52" y="47" fill="#fff">栅极加小正压 (+)</text>
+    <rect class="oxide" x="16" y="52" width="150" height="14"/>
+    <rect class="psub" x="16" y="66" width="150" height="52"/>
+    <!-- Depletion layer under oxide -->
+    <rect class="dep" x="17" y="66" width="148" height="24"/>
+    <text class="small" x="28" y="82" fill="#b45309">− − − − − − (固定B⁻)</text>
+    <text class="small" x="56" y="108" fill="#9d174d">空穴被推向深处</text>
+    <!-- Explanation -->
+    <text class="lbl" x="186" y="52">发生了什么？</text>
+    <text class="small" x="186" y="72">• 栅极正电压把表面多子(空穴)推走，裸出负受主离子</text>
+    <text class="small" x="186" y="92">• 表面形成耗尽层，能带向下微弯，仍几乎没有自由电子</text>
+    <text class="small" x="186" y="112" fill="#b45309">• 状态：接近开启但尚未导通 (V_G 还没跨过阈值 V_T)</text>
+  </g>
+
+  <!-- Stage 3: Strong Inversion (Channel Formed!) -->
+  <g transform="translate(34, 364)">
+    <rect x="0" y="0" width="512" height="146" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text class="h2" x="12" y="22" fill="#1d4ed8">3. 强反型 (V_G ≥ V_T) —— 吸来大批电子，架通 N 沟道！</text>
+    <!-- Full NMOS cross-section -->
+    <rect class="psub" x="16" y="66" width="150" height="66"/>
+    <rect class="nplus" x="16" y="66" width="32" height="32"/>
+    <text class="small" x="21" y="86" fill="#fff" font-weight="700">N⁺(S)</text>
+    <rect class="nplus" x="134" y="66" width="32" height="32"/>
+    <text class="small" x="138" y="86" fill="#fff" font-weight="700">N⁺(D)</text>
+    <rect class="oxide" x="48" y="52" width="86" height="14"/>
+    <rect class="gate" x="48" y="34" width="86" height="18"/>
+    <text class="small" x="62" y="47" fill="#fff">V_G ≥ V_T</text>
+    <!-- Depletion under channel -->
+    <rect class="dep" x="48" y="76" width="86" height="22"/>
+    <!-- Inversion N-channel connecting S and D! -->
+    <rect class="chan" x="48" y="66" width="86" height="10"/>
+    <!-- Animated electron flowing across channel -->
+    <circle cx="55" cy="71" r="3.5" fill="#fef08a">
+      <animate attributeName="cx" values="52;130" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <text class="small" x="58" y="118" fill="#9d174d">P 衬底 (B 接地)</text>
+    <!-- Explanation -->
+    <text class="lbl" x="186" y="50" fill="#1d4ed8">强反型判据与导通：</text>
+    <text class="small" x="186" y="70">• 表面势弯曲达 2V_F 时，表面电子浓度 = 体内空穴浓度</text>
+    <text class="small" x="186" y="90">• P 衬底表层“反”成薄薄一层 N 型桥 = N 沟道，连起 S 与 D</text>
+    <text class="small" x="186" y="110">• V_G 再升高：耗尽层不再加宽，多余压降全用来加厚电子桥</text>
+    <text class="small" x="186" y="130" fill="#1d4ed8">• 结论：用栅压 V_G 隔空调控沟道厚薄 → 电压控制器件！</text>
+  </g>
+
+  <!-- ==================== PANEL 2: V_DS -> Linear vs Pinch-off Saturation ==================== -->
+  <rect class="card" x="580" y="16" width="544" height="508"/>
+  <text class="h1" x="598" y="44">二、固定 V_GS &gt; V_T，加大 V_DS：从线性区到「夹断饱和」</text>
+  <text class="sub" x="598" y="64">沿沟道有压降 → 漏端有效栅压最小 → 沟道变楔形，最终在漏端夹断！</text>
+
+  <!-- Case A: Linear region (Small V_DS) -->
+  <g transform="translate(598, 84)">
+    <rect x="0" y="0" width="248" height="176" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+    <text class="h2" x="12" y="22" fill="#047857">(1) 线性区 (V_DS 较小)</text>
+    <text class="small" x="12" y="38" fill="#065f46">沟道基本均匀，像可调电阻</text>
+
+    <rect class="psub" x="24" y="78" width="200" height="62"/>
+    <rect class="nplus" x="24" y="78" width="38" height="32"/><text class="small" x="30" y="98" fill="#fff">S(0V)</text>
+    <rect class="nplus" x="186" y="78" width="38" height="32"/><text class="small" x="190" y="98" fill="#fff">D(小+)</text>
+    <rect class="oxide" x="62" y="64" width="124" height="14"/>
+    <rect class="gate" x="62" y="48" width="124" height="16"/><text class="small" x="96" y="60" fill="#fff">G (V_GS)</text>
+    <!-- Slightly tapered uniform channel -->
+    <polygon points="62,78 186,78 186,91 62,96" class="chan"/>
+    <circle cx="70" cy="86" r="3.5" fill="#fef08a">
+      <animate attributeName="cx" values="66;182" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text class="small" x="26" y="158" fill="#065f46">I_DS = μ_n C_ox (W/L)[(V_GS−V_T)V_DS − ½V_DS²]</text>
+  </g>
+
+  <!-- Case B: Saturation / Pinch-off (Large V_DS >= V_GS - V_T) -->
+  <g transform="translate(858, 84)">
+    <rect x="0" y="0" width="248" height="176" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.4"/>
+    <text class="h2" x="12" y="22" fill="#c2410c">(2) 饱和区 (V_DS ≥ V_GS − V_T)</text>
+    <text class="small" x="12" y="38" fill="#9a3412">漏端沟道截面积减为 0 =「夹断」</text>
+
+    <rect class="psub" x="24" y="78" width="200" height="62"/>
+    <rect class="nplus" x="24" y="78" width="38" height="32"/><text class="small" x="30" y="98" fill="#fff">S(0V)</text>
+    <rect class="nplus" x="186" y="78" width="38" height="32"/><text class="small" x="190" y="98" fill="#fff">D(大+)</text>
+    <rect class="oxide" x="62" y="64" width="124" height="14"/>
+    <rect class="gate" x="62" y="48" width="124" height="16"/><text class="small" x="96" y="60" fill="#fff">G (V_GS)</text>
+    <!-- Pinched-off wedge channel! -->
+    <polygon points="62,78 164,78 62,98" class="chan"/>
+    <circle cx="164" cy="78" r="4.5" fill="#dc2626"/>
+    <text class="small" x="124" y="114" fill="#dc2626" font-weight="700">夹断点!</text>
+    <line x1="150" y1="102" x2="162" y2="83" stroke="#dc2626" stroke-width="1.3"/>
+    <!-- Electrons swept across high-field depletion zone to D -->
+    <circle cx="70" cy="84" r="3.5" fill="#fef08a">
+      <animate attributeName="cx" values="66;184" dur="1.1s" repeatCount="indefinite"/>
+    </circle>
+    <text class="small" x="32" y="158" fill="#9a3412">I_DS = ½ μ_n C_ox (W/L)(V_GS − V_T)² (恒定!)</text>
+  </g>
+
+  <!-- Bottom: Output Characteristics Curve (I_DS vs V_DS) -->
+  <g transform="translate(598, 276)">
+    <rect x="0" y="0" width="508" height="232" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text class="h2" x="14" y="24">输出特性曲线 (I_DS − V_DS) 与增强型/耗尽型区别</text>
+
+    <!-- Axes -->
+    <line x1="56" y1="196" x2="296" y2="196" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+    <line x1="56" y1="196" x2="56" y2="42" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+    <text class="math" x="32" y="48">I_DS</text>
+    <text class="math" x="282" y="214">V_DS</text>
+
+    <!-- Pinch-off boundary parabola V_DS = V_GS - V_T -->
+    <path d="M 56 196 Q 112 190 164 58" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <text class="small" x="64" y="88" fill="#047857" font-weight="700">线性区</text>
+    <text class="small" x="184" y="64" fill="#c2410c" font-weight="700">饱和区 (恒流放大)</text>
+
+    <!-- 3 V_GS curves -->
+    <path d="M 56 196 Q 94 102 152 82 L 284 82" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+    <text class="small" x="220" y="76" fill="#1d4ed8">V_GS 高</text>
+
+    <path d="M 56 196 Q 86 140 124 128 L 284 128" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+    <text class="small" x="220" y="122" fill="#1d4ed8">V_GS 中</text>
+
+    <path d="M 56 196 Q 76 172 96 168 L 284 168" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+    <text class="small" x="220" y="162" fill="#1d4ed8">V_GS 低</text>
+
+    <!-- Right side summary box: Enhancement vs Depletion -->
+    <rect x="314" y="42" width="180" height="172" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text class="lbl" x="324" y="64" fill="#0f172a">两类 MOSFET 一眼分清：</text>
+    <text class="lbl" x="324" y="90" fill="#1d4ed8">1. 增强型 (常闭)</text>
+    <text class="small" x="324" y="108">V_G = 0 时没有沟道；</text>
+    <text class="small" x="324" y="124">必须加压建反型层才通。</text>
+    <text class="lbl" x="324" y="152" fill="#c2410c">2. 耗尽型 (常开)</text>
+    <text class="small" x="324" y="170">V_G = 0 时已有沟道；</text>
+    <text class="small" x="324" y="186">需加偏压把沟道耗尽关断。</text>
+    <text class="small" x="324" y="206" fill="#64748b">(均各分 N 沟道 / P 沟道)</text>
+  </g>
+</svg>

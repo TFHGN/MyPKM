@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860" width="3000" height="2580">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.8; rx: 14; }
+      .h1 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .h2 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .body { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; fill: #334155; }
+      .bold { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+      .gate { fill: #64748b; stroke: #334155; stroke-width: 1.8; }
+      .oxide { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.6; }
+      .psub { fill: #fce7f3; stroke: #db2777; stroke-width: 1.8; }
+      .nplus { fill: #3b82f6; stroke: #1d4ed8; stroke-width: 1.8; }
+      .chan { fill: #1d4ed8; opacity: 0.9; }
+      .dep { fill: #fef9c3; stroke: #eab308; stroke-width: 1.4; stroke-dasharray: 5 3; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1000" height="860"/>
+
+  <!-- ==================== ROW 1: Why OFF normally & How Gate builds the Bridge ==================== -->
+  <rect class="card" x="20" y="18" width="960" height="260"/>
+  <text class="h1" x="40" y="50">第一步：栅极怎么「隔着玻璃」把开关打开？（代入具体数字：门槛 V_T = 1 V）</text>
+
+  <!-- Left box: V_G = 0V (OFF) -->
+  <g transform="translate(40, 68)">
+    <rect x="0" y="0" width="445" height="192" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text class="h2" x="16" y="26" fill="#b91c1c">① 不加栅压 (V_G = 0 V) → 死路一条 (关)</text>
+
+    <!-- Device -->
+    <rect class="psub" x="24" y="80" width="230" height="90"/>
+    <rect class="nplus" x="24" y="80" width="52" height="44"/>
+    <text class="bold" x="34" y="108" fill="#ffffff">S (N⁺)</text>
+    <rect class="nplus" x="202" y="80" width="52" height="44"/>
+    <text class="bold" x="210" y="108" fill="#ffffff">D (N⁺)</text>
+    <rect class="oxide" x="76" y="64" width="126" height="16"/>
+    <text class="body" x="98" y="77" fill="#0369a1" font-size="12">玻璃绝缘层 SiO₂</text>
+    <rect class="gate" x="76" y="42" width="126" height="22"/>
+    <text class="bold" x="108" y="58" fill="#ffffff">G (0 V)</text>
+    <text class="bold" x="98" y="138" fill="#be185d">P 型海洋 (全是空穴+)</text>
+    <!-- Red X blocking S to D -->
+    <text x="128" y="112" font-size="26" font-weight="700" fill="#dc2626">✕</text>
+
+    <!-- Plain text -->
+    <text class="bold" x="272" y="76" fill="#991b1b">为什么不通？</text>
+    <text class="body" x="272" y="100">S—P—D 是两个背靠</text>
+    <text class="body" x="272" y="122">背的 PN 结，总有一</text>
+    <text class="body" x="272" y="144">个反偏堵死！</text>
+    <text class="bold" x="272" y="170" fill="#dc2626">电流 I_D = 0</text>
+  </g>
+
+  <!-- Right box: V_G = 5V (ON) -->
+  <g transform="translate(515, 68)">
+    <rect x="0" y="0" width="445" height="192" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text class="h2" x="16" y="26" fill="#1d4ed8">② 栅极加正压 (V_G = 5 V &gt; 1 V) → 吸出电子桥 (开!)</text>
+
+    <!-- Device -->
+    <rect class="psub" x="24" y="80" width="230" height="90"/>
+    <rect class="nplus" x="24" y="80" width="52" height="44"/>
+    <text class="bold" x="34" y="108" fill="#ffffff">S (0V)</text>
+    <rect class="nplus" x="202" y="80" width="52" height="44"/>
+    <text class="bold" x="210" y="108" fill="#ffffff">D (0V)</text>
+    <rect class="oxide" x="76" y="64" width="126" height="16"/>
+    <rect class="gate" x="76" y="42" width="126" height="22"/>
+    <text class="bold" x="86" y="58" fill="#fef08a">+ + + G (5 V) + + +</text>
+    <!-- Depletion buffer below channel -->
+    <rect class="dep" x="76" y="96" width="126" height="26"/>
+    <text class="body" x="84" y="114" fill="#a16207" font-size="12">空穴被吓跑(耗尽)</text>
+    <!-- Thick uniform N-channel bridge! -->
+    <rect class="chan" x="76" y="80" width="126" height="16"/>
+    <text class="bold" x="86" y="93" fill="#fef08a" font-size="12">− − − 电子桥 − − −</text>
+    <text class="body" x="98" y="152" fill="#be185d">P 衬底 (空穴被推下去)</text>
+
+    <!-- Plain text -->
+    <text class="bold" x="272" y="68" fill="#1d4ed8">隔着玻璃干了两件事：</text>
+    <text class="body" x="272" y="92">1. 同号相斥：赶跑空穴</text>
+    <text class="body" x="272" y="114">2. 异号相吸：吸来海量</text>
+    <text class="body" x="272" y="134">   电子铺成「N型桥」</text>
+    <text class="bold" x="272" y="164" fill="#059669">S—桥—D 全是 N，连通!</text>
+  </g>
+
+  <!-- ==================== ROW 2: Raising V_D (Linear -> Pinch-off -> Saturation) ==================== -->
+  <rect class="card" x="20" y="296" width="960" height="316"/>
+  <text class="h1" x="40" y="328">第二步：固定 V_G = 5 V（门槛 1 V），把漏极电压 V_D 从 1 V → 4 V → 10 V 拧大！</text>
+  <text class="bold" x="40" y="352" fill="#b45309">唯一铁律：桥上任意一点的厚度 ∝（头顶栅压 V_G − 该点电压 V）—— 压差降到 1 V 以下就吸不住电子了！</text>
+
+  <!-- Case 1: V_D = 1V (Linear) -->
+  <g transform="translate(40, 368)">
+    <rect x="0" y="0" width="292" height="226" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text class="h2" x="14" y="26" fill="#047857">A. 线性区：V_D = 1 V</text>
+    <text class="body" x="14" y="48" fill="#065f46">左压差 5−0 = 5V | 右压差 5−1 = 4V</text>
+
+    <rect class="psub" x="22" y="92" width="248" height="72"/>
+    <rect class="nplus" x="22" y="92" width="46" height="40"/><text class="bold" x="29" y="117" fill="#fff">S 0V</text>
+    <rect class="nplus" x="224" y="92" width="46" height="40"/><text class="bold" x="230" y="117" fill="#fff">D 1V</text>
+    <rect class="oxide" x="68" y="78" width="156" height="14"/>
+    <rect class="gate" x="68" y="58" width="156" height="20"/><text class="bold" x="112" y="73" fill="#fef08a">G = 5 V</text>
+    <!-- Thick bridge slightly tapered -->
+    <polygon points="68,92 224,92 224,108 68,114" class="chan"/>
+    <circle cx="80" cy="102" r="4.5" fill="#fef08a">
+      <animate attributeName="cx" values="72;220" dur="2.0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="150" cy="100" r="4.5" fill="#fef08a">
+      <animate attributeName="cx" values="72;220" begin="1.0s" dur="2.0s" repeatCount="indefinite"/>
+    </circle>
+    <text class="body" x="16" y="186" fill="#065f46">整条桥都很粗 → 像普通电阻</text>
+    <text class="bold" x="16" y="208" fill="#047857">V_D 加大 → 水流 I_D 跟着涨</text>
+  </g>
+
+  <!-- Case 2: V_D = 4V (Just Pinched Off!) -->
+  <g transform="translate(354, 368)">
+    <rect x="0" y="0" width="292" height="226" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+    <text class="h2" x="14" y="26" fill="#a16207">B. 刚好夹断：V_D = 4 V</text>
+    <text class="body" x="14" y="48" fill="#854d0e">左压差 5−0 = 5V | 右压差 5−4 = 1V!</text>
+
+    <rect class="psub" x="22" y="92" width="248" height="72"/>
+    <rect class="nplus" x="22" y="92" width="46" height="40"/><text class="bold" x="29" y="117" fill="#fff">S 0V</text>
+    <rect class="nplus" x="224" y="92" width="46" height="40"/><text class="bold" x="230" y="117" fill="#fff">D 4V</text>
+    <rect class="oxide" x="68" y="78" width="156" height="14"/>
+    <rect class="gate" x="68" y="58" width="156" height="20"/><text class="bold" x="112" y="73" fill="#fef08a">G = 5 V</text>
+    <!-- Wedge reaching 0 right at D edge -->
+    <polygon points="68,92 224,92 68,114" class="chan"/>
+    <circle cx="224" cy="92" r="5.5" fill="#dc2626"/>
+    <text class="bold" x="150" y="128" fill="#dc2626">右端刚好夹成 0!</text>
+    <circle cx="80" cy="100" r="4.5" fill="#fef08a">
+      <animate attributeName="cx" values="72;222" dur="1.3s" repeatCount="indefinite"/>
+    </circle>
+    <text class="body" x="16" y="186" fill="#854d0e">右端压差跌到门槛 1V，吸不住电子</text>
+    <text class="bold" x="16" y="208" fill="#a16207">此时叫「夹断」，I_D 冲到最大值</text>
+  </g>
+
+  <!-- Case 3: V_D = 10V (Saturation — Waterfall!) -->
+  <g transform="translate(668, 368)">
+    <rect x="0" y="0" width="292" height="226" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+    <text class="h2" x="14" y="26" fill="#c2410c">C. 饱和区：V_D = 10 V</text>
+    <text class="body" x="14" y="48" fill="#9a3412">夹断点仍卡死 4 V！右边变成 6 V 悬崖</text>
+
+    <rect class="psub" x="22" y="92" width="248" height="72"/>
+    <rect class="nplus" x="22" y="92" width="46" height="40"/><text class="bold" x="29" y="117" fill="#fff">S 0V</text>
+    <rect class="nplus" x="224" y="92" width="46" height="40"/><text class="bold" x="226" y="117" fill="#fff">D10V</text>
+    <rect class="oxide" x="68" y="78" width="156" height="14"/>
+    <rect class="gate" x="68" y="58" width="156" height="20"/><text class="bold" x="112" y="73" fill="#fef08a">G = 5 V</text>
+    <!-- Pinched-off wedge stopping early at x=188 -->
+    <polygon points="68,92 188,92 68,114" class="chan"/>
+    <!-- High-field sweep region 4V -> 10V -->
+    <rect x="188" y="92" width="36" height="26" fill="#fed7aa" stroke="#ea580c" stroke-dasharray="3 2"/>
+    <circle cx="188" cy="92" r="5" fill="#dc2626"/>
+    <text class="bold" x="166" y="136" fill="#c2410c" font-size="12">4V崖边→10V强电场吸走</text>
+    <!-- Electron flowing across channel and zooming across cliff! -->
+    <circle cx="80" cy="100" r="4.5" fill="#fef08a">
+      <animate attributeName="cx" values="72;188;224" keyTimes="0;0.82;1" dur="1.3s" repeatCount="indefinite"/>
+    </circle>
+    <text class="body" x="16" y="186" fill="#9a3412">桥两端压差永远卡死在 0V→4V!</text>
+    <text class="bold" x="16" y="208" fill="#c2410c">I_D 封顶恒定，不再随 V_D 变大!</text>
+  </g>
+
+  <!-- ==================== ROW 3: Waterfall Analogy (Why Saturation = Constant Current) ==================== -->
+  <rect class="card" x="20" y="630" width="960" height="212"/>
+  <text class="h1" x="40" y="662">第三步：用「瀑布」3 秒彻底解开最大疑惑 —— 夹断了为啥既不断流、又不再变大？</text>
+
+  <!-- Waterfall diagram -->
+  <g transform="translate(48, 682)">
+    <!-- Riverbed (Channel 0V -> 4V) -->
+    <path d="M 10 42 L 250 58 L 250 138 L 10 138 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Water flowing in river -->
+    <path d="M 10 22 L 250 48 L 250 58 L 10 42 Z" fill="#3b82f6"/>
+    <!-- Waterfall plunging from 4V cliff down to 10V pool -->
+    <path d="M 250 48 Q 275 48 282 126 L 266 126 Q 262 62 250 58 Z" fill="#60a5fa"/>
+    <!-- Pool at bottom (Drain 10V) -->
+    <rect x="250" y="122" width="120" height="18" fill="#2563eb"/>
+    <!-- Animated water drop -->
+    <circle cx="40" cy="30" r="5" fill="#fef08a">
+      <animate attributeName="cx" values="20;250;274" keyTimes="0;0.75;1" dur="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="30;52;126" keyTimes="0;0.75;1" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Labels on waterfall -->
+    <text class="bold" x="18" y="16" fill="#1d4ed8">源极 S (0 V)：上游入水口</text>
+    <text class="bold" x="180" y="32" fill="#dc2626">夹断点 (固定 4 V)</text>
+    <text class="bold" x="288" y="90" fill="#c2410c">高电场瀑布</text>
+    <text class="body" x="288" y="110" fill="#9a3412">(4 V → 10 V)</text>
+    <text class="bold" x="260" y="156" fill="#1d4ed8">漏极 D 接水池</text>
+  </g>
+
+  <!-- Right explanation of waterfall -->
+  <g transform="translate(450, 686)">
+    <rect x="0" y="0" width="504" height="136" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3"/>
+    <text class="bold" x="18" y="28" fill="#0f172a">1. 为什么不断流？</text>
+    <text class="body" x="18" y="50">电子游到 4 V 崖边，立刻被右边 10 V 强电场像瀑布一样卷进 D！</text>
+    <text class="bold" x="18" y="80" fill="#0f172a">2. 为什么电流封顶（饱和）不再涨？</text>
+    <text class="body" x="18" y="102">把瀑布下面挖深（V_D 从 6V→10V→20V）改变不了上游河道流量！</text>
+    <text class="bold" x="18" y="124" fill="#059669">想加大水流 → 只能调高栅压 V_G（把上游河道拓宽）→ 电压控电流！</text>
+  </g>
+</svg>

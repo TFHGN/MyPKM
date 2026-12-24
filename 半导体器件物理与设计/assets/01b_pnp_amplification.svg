@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" width="2940" height="1020">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .h1 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #475569; }
+      .lbl { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12.5px; font-weight: 600; fill: #1e293b; }
+      .small { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11.5px; fill: #334155; }
+      .pplus { fill: #fbcfe8; stroke: #be185d; stroke-width: 1.8; }
+      .nbase { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.8; }
+      .pcol { fill: #fce7f3; stroke: #db2777; stroke-width: 1.8; }
+      .dep { fill: #fef9c3; stroke: #eab308; stroke-width: 1.5; stroke-dasharray: 4 3; }
+      .hole { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; }
+      .elec { fill: #2563eb; stroke: #ffffff; stroke-width: 1.2; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="980" height="340"/>
+  <rect class="card" x="14" y="14" width="952" height="312"/>
+
+  <text class="h1" x="34" y="42">PNP 三极管为什么「集电结反偏」反而有大电流 I_C？（100份空穴流向图）</text>
+  <text class="sub" x="34" y="62">反偏电场不是挡板，而是专吸少子的“超级吸尘器”！孤立反偏电流小是因为没货可吸；三极管由正偏发射结拼命供货！</text>
+
+  <!-- PNP Structure -->
+  <!-- Emitter P+ (high doping) -->
+  <rect class="pplus" x="56" y="106" width="210" height="122"/>
+  <text class="lbl" x="96" y="128" fill="#9d174d">发射区 E (P⁺ 重掺杂)</text>
+  <text class="small" x="88" y="218" fill="#9d174d">高电位 V_E → 开闸狂喷空穴</text>
+
+  <!-- Narrow forward-biased EB junction -->
+  <rect class="dep" x="266" y="106" width="20" height="122"/>
+  <text class="small" x="242" y="96" fill="#059669" font-weight="700">发射结正偏(薄)</text>
+
+  <!-- Very thin, lightly-doped N Base -->
+  <rect class="nbase" x="286" y="106" width="76" height="122"/>
+  <text class="lbl" x="292" y="128" fill="#1d4ed8">基区 B</text>
+  <text class="small" x="291" y="146" fill="#1e40af">(极薄/淡N)</text>
+
+  <!-- Wide reverse-biased CB junction -->
+  <rect class="dep" x="362" y="106" width="88" height="122"/>
+  <text class="small" x="360" y="96" fill="#d97706" font-weight="700">集电结反偏(强电场)</text>
+  <!-- Strong reverse E field pointing N -> P (rightward in PNP: N is left, P is right!) -->
+  <line x1="370" y1="204" x2="442" y2="204" stroke="#d97706" stroke-width="3" marker-end="url(#arr-amber)"/>
+  <text class="small" x="368" y="222" fill="#b45309">吸尘器电场→</text>
+
+  <!-- Large Collector P -->
+  <rect class="pcol" x="450" y="106" width="246" height="122"/>
+  <text class="lbl" x="506" y="128" fill="#be185d">集电区 C (P，面积最大)</text>
+  <text class="small" x="492" y="218" fill="#be185d">低电位 V_C → 全数收割空穴!</text>
+
+  <!-- Thick main hole stream: 100 -> 99 across E -> B -> C -->
+  <line x1="110" y1="162" x2="262" y2="162" stroke="#dc2626" stroke-width="6" marker-end="url(#arr-red)"/>
+  <text class="lbl" x="122" y="152" fill="#b91c1c">100 份空穴 (I_E)</text>
+
+  <line x1="292" y1="162" x2="438" y2="162" stroke="#dc2626" stroke-width="5" marker-end="url(#arr-red)"/>
+  <line x1="454" y1="162" x2="656" y2="162" stroke="#dc2626" stroke-width="5.5" marker-end="url(#arr-red)"/>
+  <text class="lbl" x="488" y="152" fill="#b91c1c">99 份被吸走! (I_C ≈ 99% I_E)</text>
+
+  <!-- Animated holes flying straight through thin base into collector -->
+  <circle class="hole" cx="130" cy="162" r="6">
+    <animate attributeName="cx" values="100;640" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="hole" cx="290" cy="162" r="6">
+    <animate attributeName="cx" values="100;640" begin="0.6s" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="hole" cx="460" cy="162" r="6">
+    <animate attributeName="cx" values="100;640" begin="1.2s" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Tiny 1% recombination branch to Base lead -->
+  <line x1="324" y1="170" x2="324" y2="270" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <circle class="elec" cx="324" cy="240" r="5">
+    <animate attributeName="cy" values="275;182" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <text class="lbl" x="218" y="254" fill="#1d4ed8">仅 ~1 份在薄基区复合</text>
+  <text class="lbl" x="218" y="274" fill="#1d4ed8">外部只需补极小基流 I_B</text>
+  <text class="small" x="340" y="264" fill="#475569">电子补进基区(电流 I_B 流出)</text>
+
+  <!-- Right explanation card -->
+  <rect x="716" y="96" width="232" height="212" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="lbl" x="728" y="120" fill="#0f172a">三句话破除悖论：</text>
+  <text class="small" x="728" y="144">1. 对 N 型基区而言，发射区喷</text>
+  <text class="small" x="728" y="162">   进来的空穴全都是「少子」!</text>
+  <text class="small" x="728" y="186">2. 反偏集电结电场天然专拉</text>
+  <text class="small" x="728" y="204">   少子漂移，有货来就全吸走!</text>
+  <text class="small" x="728" y="228">3. 基区极薄极淡，99% 来不及</text>
+  <text class="small" x="728" y="246">   复合，只靠 1% 的 I_B 就能</text>
+  <text class="small" x="728" y="264">   控制 99% 的 I_C → 实现</text>
+  <text class="lbl" x="728" y="286" fill="#059669">   小电流控制大电流 (放大)!</text>
+</svg>

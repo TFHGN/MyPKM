@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 500" width="3420" height="1500">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .h1 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .h2 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #475569; }
+      .lbl { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 600; fill: #1e293b; }
+      .small { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #334155; }
+      .math { font-family: "Times New Roman", serif; font-size: 13.5px; font-style: italic; font-weight: 700; fill: #0f172a; }
+      .orig { fill: none; stroke: #94a3b8; stroke-width: 1.8; stroke-dasharray: 5 3; }
+      .def-blue { fill: #dbeafe; fill-opacity: 0.75; stroke: #2563eb; stroke-width: 2.2; }
+      .def-pink { fill: #fce7f3; fill-opacity: 0.75; stroke: #db2777; stroke-width: 2.2; }
+      .def-green { fill: #d1fae5; fill-opacity: 0.75; stroke: #059669; stroke-width: 2.2; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1140" height="500"/>
+
+  <!-- ==================== PANEL 1: Stress Tensor & Hydrostatic/Deviatoric ==================== -->
+  <rect class="card" x="16" y="16" width="356" height="468"/>
+  <text class="h1" x="34" y="44">一、应力：微元受力 + 体积/形状分解</text>
+  <text class="sub" x="34" y="64">切应力 τ_ij：第一个下标 = 作用面，第二个 = 力方向</text>
+
+  <!-- 2D Stress Element (showing sign convention clearly) -->
+  <g transform="translate(80, 96)">
+    <rect x="44" y="40" width="92" height="92" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+    <text class="small" x="62" y="90" fill="#a16207">受力微元</text>
+    <!-- sigma_x (tension +) -->
+    <line x1="136" y1="86" x2="180" y2="86" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+    <line x1="44" y1="86" x2="0" y2="86" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+    <text class="math" x="184" y="90" fill="#dc2626">σ_x (+)</text>
+    <!-- sigma_y (tension +) -->
+    <line x1="90" y1="40" x2="90" y2="0" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+    <line x1="90" y1="132" x2="90" y2="172" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+    <text class="math" x="98" y="10" fill="#dc2626">σ_y (+)</text>
+    <!-- tau_xy on +x face going +y -->
+    <line x1="146" y1="124" x2="146" y2="48" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+    <text class="math" x="152" y="54" fill="#1d4ed8">τ_xy</text>
+    <!-- tau_yx on +y face going +x -->
+    <line x1="52" y1="30" x2="128" y2="30" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+    <text class="math" x="128" y="24" fill="#1d4ed8">τ_yx</text>
+    <!-- opposite faces -->
+    <line x1="34" y1="48" x2="34" y2="124" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+    <line x1="128" y1="142" x2="52" y2="142" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  </g>
+  <text class="small" x="38" y="284" fill="#475569">力矩平衡要求 τ_xy = τ_yx（张量对称，三维共 6 个独立分量）</text>
+
+  <!-- Hydrostatic + Deviatoric Decomposition -->
+  <rect x="30" y="302" width="328" height="166" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="lbl" x="44" y="324">应力一刀切两半（与应变球/偏分解完全对应）：</text>
+
+  <!-- Hydrostatic box -->
+  <g transform="translate(46, 344)">
+    <rect x="20" y="14" width="44" height="44" class="orig"/>
+    <rect x="12" y="6" width="60" height="60" fill="#dbeafe" fill-opacity="0.6" stroke="#2563eb" stroke-width="1.8"/>
+    <text class="lbl" x="4" y="88" fill="#1d4ed8">平均应力 (球张量)</text>
+    <text class="small" x="4" y="106">只改「体积」不改形状</text>
+  </g>
+
+  <text class="h1" x="184" y="384">+</text>
+
+  <!-- Deviatoric box -->
+  <g transform="translate(212, 344)">
+    <rect x="20" y="14" width="44" height="44" class="orig"/>
+    <polygon points="10,22 74,22 74,50 10,50" fill="#fce7f3" fill-opacity="0.7" stroke="#db2777" stroke-width="1.8"/>
+    <text class="lbl" x="6" y="88" fill="#be185d">偏应力 (偏张量)</text>
+    <text class="small" x="6" y="106">只改「形状」(决定屈服!)</text>
+  </g>
+
+  <!-- ==================== PANEL 2: Pure Shear vs Rigid Rotation ==================== -->
+  <rect class="card" x="388" y="16" width="472" height="468"/>
+  <text class="h1" x="406" y="44">二、核心对比：纯剪切变形 vs 刚体微小转动 (习题 17 灵魂)</text>
+  <text class="sub" x="406" y="64">同样都有两条边偏转了角度 a，关键看「两条边往里夹」还是「同方向一起转」！</text>
+
+  <!-- Left: Pure Shear (u = ay, v = ax) -->
+  <g transform="translate(412, 92)">
+    <rect x="-8" y="-6" width="206" height="366" rx="8" fill="#fdf2f8" stroke="#f9a8d4"/>
+    <text class="h2" x="4" y="16" fill="#be185d">A. 纯剪切变形 (真变形!)</text>
+    <text class="math" x="4" y="36" fill="#9d174d">u = +a y ,   v = +a x</text>
+
+    <!-- Axes -->
+    <line x1="26" y1="200" x2="180" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+    <line x1="26" y1="200" x2="26" y2="56" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+    <text class="math" x="182" y="204">x</text>
+    <text class="math" x="18" y="54">y</text>
+
+    <!-- Original square (26,200) to (136,90) -->
+    <rect class="orig" x="26" y="90" width="110" height="110"/>
+    <!-- Sheared rhombus: (26,200) -> (136,174) -> (162,64) -> (52,90) -->
+    <polygon class="def-pink" points="26,200 136,174 162,64 52,90">
+      <animate attributeName="points"
+        values="26,200 136,200 136,90 26,90; 26,200 136,174 162,64 52,90; 26,200 136,200 136,90 26,90"
+        dur="3.2s" repeatCount="indefinite"/>
+    </polygon>
+
+    <!-- Angle arcs alpha and beta closing INWARD -->
+    <path d="M 105 200 A 80 80 0 0 0 102 182" fill="none" stroke="#dc2626" stroke-width="2"/>
+    <text class="small" x="108" y="193" fill="#dc2626">α=a (逆时针)</text>
+    <path d="M 26 122 A 80 80 0 0 1 44 125" fill="none" stroke="#dc2626" stroke-width="2"/>
+    <text class="small" x="38" y="138" fill="#dc2626">β=a (顺时针)</text>
+
+    <!-- Formula results -->
+    <rect x="2" y="220" width="186" height="128" rx="6" fill="#ffffff" stroke="#f9a8d4"/>
+    <text class="lbl" x="10" y="242" fill="#be185d">两对边相向合拢 → 直角变锐角!</text>
+    <text class="small" x="10" y="264">• 工程剪应变 γ_xy = ∂u/∂y + ∂v/∂x = 2a</text>
+    <text class="small" x="10" y="284">• 张量切应变 ε_xy = ½γ_xy = a ≠ 0</text>
+    <text class="small" x="10" y="304" fill="#059669" font-weight="700">• 转动角 ω_z = ½(∂v/∂x − ∂u/∂y) = 0</text>
+    <text class="small" x="10" y="328" fill="#be185d">结论：纯歪斜变形，整体没转！</text>
+  </g>
+
+  <!-- Right: Rigid Body Rotation (u = -ay, v = ax) -->
+  <g transform="translate(640, 92)">
+    <rect x="-8" y="-6" width="206" height="366" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text class="h2" x="4" y="16" fill="#1d4ed8">B. 刚体微小转动 (零变形!)</text>
+    <text class="math" x="4" y="36" fill="#1e40af">u = −a y ,   v = +a x</text>
+
+    <!-- Axes -->
+    <line x1="40" y1="200" x2="180" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+    <line x1="40" y1="200" x2="40" y2="56" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+    <text class="math" x="182" y="204">x</text>
+    <text class="math" x="32" y="54">y</text>
+
+    <!-- Original square (40,200) to (140,100) -->
+    <rect class="orig" x="40" y="100" width="100" height="100"/>
+    <!-- Rotated square CCW by small angle a: (40,200) -> (138,176) -> (114,78) -> (16,102) -->
+    <polygon class="def-blue" points="40,200 138,176 114,78 16,102">
+      <animate attributeName="points"
+        values="40,200 140,200 140,100 40,100; 40,200 138,176 114,78 16,102; 40,200 140,200 140,100 40,100"
+        dur="3.2s" repeatCount="indefinite"/>
+    </polygon>
+
+    <!-- Right-angle symbol preserved -->
+    <path d="M 55 196 L 52 183 L 39 186" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text class="small" x="62" y="176" fill="#1d4ed8">仍是 90°!</text>
+    <text class="small" x="112" y="195" fill="#2563eb">+a(逆)</text>
+    <text class="small" x="4" y="128" fill="#2563eb">+a(逆)</text>
+
+    <!-- Formula results -->
+    <rect x="2" y="220" width="186" height="128" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+    <text class="lbl" x="10" y="242" fill="#1d4ed8">两条边同向一起逆时针转 → 仍是正方形!</text>
+    <text class="small" x="10" y="264">• 工程剪应变 γ_xy = (−a) + (+a) = 0</text>
+    <text class="small" x="10" y="284" fill="#059669" font-weight="700">• 所有应变 ε_x = ε_y = ε_xy = 0</text>
+    <text class="small" x="10" y="304" fill="#1d4ed8" font-weight="700">• 转动角 ω_z = ½(a − (−a)) = +a</text>
+    <text class="small" x="10" y="328" fill="#1d4ed8">结论：整体转了 a 弧度，零变形！</text>
+  </g>
+
+  <!-- ==================== PANEL 3: Strain Compatibility ==================== -->
+  <rect class="card" x="876" y="16" width="248" height="468"/>
+  <text class="h1" x="894" y="44">三、什么是应变协调条件？</text>
+  <text class="sub" x="894" y="64">3 个位移决定 6 个应变，不能乱写</text>
+
+  <!-- Compatible grid -->
+  <g transform="translate(896, 86)">
+    <rect x="0" y="0" width="208" height="168" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <text class="lbl" x="12" y="22" fill="#047857">协调变形（真实连续体）</text>
+    <!-- 4 deformed cells tightly stitched together -->
+    <polygon points="34,42 104,48 100,96 30,92" fill="#a7f3d0" stroke="#059669" stroke-width="1.6"/>
+    <polygon points="104,48 176,38 172,94 100,96" fill="#a7f3d0" stroke="#059669" stroke-width="1.6"/>
+    <polygon points="30,92 100,96 98,144 26,138" fill="#a7f3d0" stroke="#059669" stroke-width="1.6"/>
+    <polygon points="100,96 172,94 178,146 98,144" fill="#a7f3d0" stroke="#059669" stroke-width="1.6"/>
+    <text class="small" x="14" y="160" fill="#065f46">每个小块变形后仍严丝合缝拼在一起</text>
+  </g>
+
+  <!-- Incompatible grid -->
+  <g transform="translate(896, 268)">
+    <rect x="0" y="0" width="208" height="198" rx="8" fill="#fef2f2" stroke="#f87171"/>
+    <text class="lbl" x="12" y="22" fill="#b91c1c">非协调变形（数学乱写，物理不可能）</text>
+    <!-- 4 cells with tear gap and overlap! -->
+    <polygon points="24,42 94,42 90,90 22,90" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/>
+    <polygon points="112,38 182,48 178,94 114,88" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/>
+    <polygon points="26,96 112,92 108,144 26,142" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/>
+    <polygon points="96,104 176,98 180,148 100,146" fill="#fca5a5" fill-opacity="0.7" stroke="#dc2626" stroke-width="1.6"/>
+    <text class="small" x="95" y="72" fill="#b91c1c" font-weight="700">撕裂!</text>
+    <text class="small" x="86" y="132" fill="#991b1b" font-weight="700">重叠!</text>
+    <text class="small" x="12" y="166" fill="#991b1b">2D 协调方程 (圣维南)：</text>
+    <text class="small" x="12" y="186" fill="#991b1b">∂²ε_x/∂y² + ∂²ε_y/∂x² = 2 ∂²ε_xy/∂x∂y</text>
+  </g>
+</svg>

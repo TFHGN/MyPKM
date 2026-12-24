@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 840" width="3000" height="2520">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.8; rx: 14; }
+      .h1 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .h2 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .body { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13.5px; fill: #334155; }
+      .bold { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+      .math { font-family: "Times New Roman", serif; font-size: 15px; font-style: italic; font-weight: 700; fill: #0f172a; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1000" height="840"/>
+
+  <!-- ==================== ROW 1: Grain Boundary Fraction & 0D/1D/2D Defects ==================== -->
+  <rect class="card" x="20" y="18" width="960" height="248"/>
+  <text class="h1" x="40" y="48">一、缩到纳米后两大剧变：晶界占比暴涨 + 0D / 1D / 2D 结构缺陷</text>
+
+  <!-- Left: Grain boundary fraction jump -->
+  <g transform="translate(40, 68)">
+    <rect x="0" y="0" width="430" height="180" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text class="h2" x="14" y="26" fill="#1d4ed8">1. 界面组元体积分数 C_i 暴涨 (界面厚 δ = 1 nm)</text>
+
+    <!-- Micro grain -->
+    <circle cx="84" cy="96" r="46" fill="#bfdbfe" stroke="#f59e0b" stroke-width="2"/>
+    <text class="bold" x="50" y="92" fill="#1e40af">d = 5 μm</text>
+    <text class="body" x="44" y="112" fill="#1e40af">C_i = 0.02%</text>
+    <text class="body" x="34" y="164" fill="#475569">粗晶：晶界只是微弱面缺陷</text>
+
+    <line x1="146" y1="96" x2="196" y2="96" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+    <text class="body" x="148" y="84" fill="#475569">缩1000倍</text>
+
+    <!-- Nano grain: thick yellow shell! -->
+    <circle cx="268" cy="96" r="46" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+    <circle cx="268" cy="96" r="32" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+    <text class="bold" x="242" y="94" fill="#1e40af" font-size="12">d=5nm</text>
+    <text class="bold" x="324" y="84" fill="#b45309">晶界(黄壳)</text>
+    <text class="bold" x="324" y="106" fill="#dc2626">占 48.8%!</text>
+    <text class="bold" x="220" y="164" fill="#b45309">纳米：晶界变成核心“界面组元”</text>
+  </g>
+
+  <!-- Right: 0D / 1D / 2D Defects -->
+  <g transform="translate(490, 68)">
+    <rect x="0" y="0" width="470" height="180" rx="10" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.5"/>
+    <text class="h2" x="14" y="26" fill="#be185d">2. 三类结构缺陷一眼分清 (习题 5 &amp; 10(3) 必考)</text>
+
+    <!-- 0D Vacancy -->
+    <g transform="translate(18, 42)">
+      <rect x="0" y="0" width="132" height="122" rx="8" fill="#ffffff" stroke="#fbcfe8"/>
+      <text class="bold" x="14" y="20" fill="#be185d">0D 点缺陷: 空位</text>
+      <g fill="#64748b">
+        <circle cx="30" cy="46" r="7"/><circle cx="62" cy="46" r="7"/><circle cx="94" cy="46" r="7"/>
+        <circle cx="30" cy="74" r="7"/><circle cx="94" cy="74" r="7"/>
+        <circle cx="30" cy="102" r="7"/><circle cx="62" cy="102" r="7"/><circle cx="94" cy="102" r="7"/>
+      </g>
+      <circle cx="62" cy="74" r="7.5" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+      <text class="body" x="10" y="118" font-size="11" fill="#64748b">缺原子/间隙/置换</text>
+    </g>
+
+    <!-- 1D Dislocation -->
+    <g transform="translate(166, 42)">
+      <rect x="0" y="0" width="136" height="122" rx="8" fill="#ffffff" stroke="#fbcfe8"/>
+      <text class="bold" x="14" y="20" fill="#1d4ed8">1D 线缺陷: 位错</text>
+      <!-- Extra half-plane of atoms -->
+      <g stroke="#2563eb" stroke-width="2">
+        <line x1="24" y1="38" x2="24" y2="104"/>
+        <line x1="48" y1="38" x2="48" y2="104"/>
+        <line x1="68" y1="38" x2="68" y2="70" stroke="#dc2626" stroke-width="3"/>
+        <line x1="88" y1="38" x2="88" y2="104"/>
+        <line x1="112" y1="38" x2="112" y2="104"/>
+      </g>
+      <text x="61" y="84" font-size="16" font-weight="700" fill="#dc2626">⊥</text>
+      <text class="body" x="10" y="118" font-size="11" fill="#64748b">多插半排原子(滑移)</text>
+    </g>
+
+    <!-- 2D Grain Boundary -->
+    <g transform="translate(318, 42)">
+      <rect x="0" y="0" width="136" height="122" rx="8" fill="#ffffff" stroke="#fbcfe8"/>
+      <text class="bold" x="14" y="20" fill="#b45309">2D 面缺陷: 晶界</text>
+      <!-- Two grains with different lattice angles -->
+      <g stroke="#059669" stroke-width="1.5">
+        <line x1="18" y1="42" x2="58" y2="42"/><line x1="18" y1="60" x2="58" y2="60"/>
+        <line x1="18" y1="78" x2="58" y2="78"/><line x1="18" y1="96" x2="58" y2="96"/>
+      </g>
+      <g stroke="#d97706" stroke-width="1.5">
+        <line x1="74" y1="48" x2="114" y2="34"/><line x1="74" y1="68" x2="114" y2="54"/>
+        <line x1="74" y1="88" x2="114" y2="74"/><line x1="74" y1="104" x2="114" y2="90"/>
+      </g>
+      <path d="M 66 34 Q 72 68 64 104" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+      <text class="body" x="10" y="118" font-size="11" fill="#64748b">晶界/层错/孪晶面</text>
+    </g>
+  </g>
+
+  <!-- ==================== ROW 2: Hall-Petch vs Inverse Hall-Petch (Q8!) ==================== -->
+  <rect class="card" x="20" y="284" width="960" height="274"/>
+  <text class="h1" x="40" y="314">二、核心尺寸效应：经典 Hall-Petch vs 反 Hall-Petch（习题 8 必考！）</text>
+
+  <!-- Left: Plot of sigma_s vs d^(-1/2) -->
+  <g transform="translate(40, 334)">
+    <rect x="0" y="0" width="380" height="206" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+    <line x1="48" y1="168" x2="352" y2="168" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+    <line x1="48" y1="168" x2="48" y2="24" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+    <text class="bold" x="12" y="36">强度 σ_s</text>
+    <text class="bold" x="256" y="190">d^(−1/2) (越右晶粒越细!)</text>
+
+    <!-- Classical rising line -> Peak (~10-20 nm) -> Inverse drop! -->
+    <path d="M 56 146 L 210 52 Q 238 40 264 62 L 336 122" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+    <!-- Vertical critical boundary -->
+    <line x1="234" y1="42" x2="234" y2="168" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text class="bold" x="192" y="34" fill="#b91c1c">临界尺寸 (~10 nm)</text>
+
+    <text class="bold" x="72" y="88" fill="#047857">经典 Hall-Petch</text>
+    <text class="math" x="72" y="108" fill="#065f46">σ_s = σ₀ + k·d^(−1/2)</text>
+    <text class="body" x="72" y="128" fill="#065f46">晶粒越细 → 越硬!</text>
+
+    <text class="bold" x="246" y="122" fill="#c2410c">反 Hall-Petch</text>
+    <text class="body" x="246" y="142" fill="#9a3412">继续细化</text>
+    <text class="body" x="246" y="158" fill="#9a3412">反而变软↓!</text>
+  </g>
+
+  <!-- Middle: Classical mechanism (Dislocation pile-up) -->
+  <g transform="translate(438, 334)">
+    <rect x="0" y="0" width="256" height="206" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text class="h2" x="14" y="26" fill="#047857">经典区：位错撞墙塞积</text>
+    <!-- Two grains with grain boundary wall -->
+    <rect x="20" y="42" width="216" height="84" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+    <line x1="154" y1="42" x2="154" y2="126" stroke="#b45309" stroke-width="4"/>
+    <text class="bold" x="160" y="64" fill="#b45309">晶界墙</text>
+    <!-- Dislocations piling up against wall -->
+    <text x="58" y="96" font-size="18" font-weight="700" fill="#dc2626">⊥  ⊥  ⊥ ⊥</text>
+    <line x1="36" y1="84" x2="144" y2="84" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+    <text class="body" x="14" y="148" fill="#065f46">• 晶界像“城墙”挡住位错滑移</text>
+    <text class="body" x="14" y="170" fill="#065f46">• 晶粒越细 → 城墙越密 → 越难变形</text>
+    <text class="bold" x="14" y="192" fill="#047857">• 细晶强化(越细越硬)</text>
+  </g>
+
+  <!-- Right: Inverse mechanism (No dislocations, GB sliding!) -->
+  <g transform="translate(712, 334)">
+    <rect x="0" y="0" width="248" height="206" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+    <text class="h2" x="14" y="26" fill="#c2410c">反常区：位错失效 → 晶界滑移</text>
+    <!-- Tiny grains sliding past each other in thick GB matrix -->
+    <rect x="20" y="42" width="208" height="84" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/>
+    <circle cx="62" cy="68" r="16" fill="#93c5fd" stroke="#2563eb"/>
+    <circle cx="116" cy="68" r="16" fill="#93c5fd" stroke="#2563eb"/>
+    <circle cx="170" cy="68" r="16" fill="#93c5fd" stroke="#2563eb"/>
+    <circle cx="88" cy="104" r="16" fill="#93c5fd" stroke="#2563eb"/>
+    <circle cx="144" cy="104" r="16" fill="#93c5fd" stroke="#2563eb"/>
+    <!-- Opposite shear arrows -->
+    <line x1="36" y1="50" x2="196" y2="50" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+    <line x1="196" y1="120" x2="36" y2="120" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+    <text class="body" x="14" y="148" fill="#9a3412">• 晶粒太小，内部塞不下稳定位错!</text>
+    <text class="body" x="14" y="170" fill="#9a3412">• 晶界占比巨大，颗粒沿软晶界滑移</text>
+    <text class="bold" x="14" y="192" fill="#c2410c">• 位错理论失效 → 继续细化反变软!</text>
+  </g>
+
+  <!-- ==================== ROW 3: Nanoindentation & Nanotribology Models ==================== -->
+  <rect class="card" x="20" y="576" width="960" height="246"/>
+  <text class="h1" x="40" y="606">三、纳米压痕测试 (P-h 曲线) 与 微观摩擦两大经典模型 (Tomlinson vs FK)</text>
+
+  <!-- Left: Nanoindentation P-h curve -->
+  <g transform="translate(40, 624)">
+    <rect x="0" y="0" width="330" height="180" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text class="h2" x="14" y="24">1. 纳米压痕仪 (Oliver-Pharr法)</text>
+    <line x1="42" y1="154" x2="210" y2="154" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+    <line x1="42" y1="154" x2="42" y2="42" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+    <text class="math" x="24" y="50">P</text><text class="math" x="202" y="170">h</text>
+    <!-- Loading curve -->
+    <path d="M 42 154 Q 116 146 172 56" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+    <!-- Unloading curve -->
+    <path d="M 172 56 Q 152 128 124 154" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+    <!-- Tangent slope S at top of unloading -->
+    <line x1="172" y1="56" x2="140" y2="154" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text class="body" x="78" y="106" fill="#1d4ed8">加载↗</text>
+    <text class="body" x="164" y="114" fill="#dc2626">↙卸载</text>
+    <text class="bold" x="180" y="66" fill="#047857">斜率 S = dP/dh</text>
+    <text class="body" x="218" y="96" fill="#334155">H = P_max / A</text>
+    <text class="body" x="218" y="118" fill="#047857">由 S 算模量 E_r</text>
+    <text class="body" x="218" y="140" fill="#64748b">位移分辨 &lt; 1 nm</text>
+  </g>
+
+  <!-- Middle: Tomlinson Independent Oscillator -->
+  <g transform="translate(388, 624)">
+    <rect x="0" y="0" width="276" height="180" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text class="h2" x="14" y="24" fill="#1d4ed8">2. 独立振子 (Tomlinson) 模型</text>
+    <!-- Top rigid support -->
+    <rect x="28" y="42" width="220" height="12" fill="#94a3b8"/>
+    <!-- 4 vertical springs (independent, NO horizontal links!) -->
+    <g stroke="#2563eb" stroke-width="1.8" fill="none">
+      <path d="M 56 54 l -5 8 l 10 8 l -10 8 l 10 8 l -5 8"/>
+      <path d="M 110 54 l -5 8 l 10 8 l -10 8 l 10 8 l -5 8"/>
+      <path d="M 164 54 l -5 8 l 10 8 l -10 8 l 10 8 l -5 8"/>
+      <path d="M 218 54 l -5 8 l 10 8 l -10 8 l 10 8 l -5 8"/>
+    </g>
+    <!-- Atoms -->
+    <circle cx="56" cy="98" r="6" fill="#2563eb"/><circle cx="110" cy="98" r="6" fill="#2563eb"/>
+    <circle cx="164" cy="98" r="6" fill="#2563eb"/><circle cx="218" cy="98" r="6" fill="#2563eb"/>
+    <!-- Periodic sine wave potential -->
+    <path d="M 24 116 Q 42 104 60 116 T 96 116 T 132 116 T 168 116 T 204 116 T 240 116" fill="none" stroke="#d97706" stroke-width="2.2"/>
+    <text class="body" x="14" y="144" fill="#1e40af">• 表面原子间**无相互作用**</text>
+    <text class="body" x="14" y="164" fill="#1e40af">• 各自经独立弹簧连刚性基体耗散能量</text>
+  </g>
+
+  <!-- Right: FK Model -->
+  <g transform="translate(682, 624)">
+    <rect x="0" y="0" width="278" height="180" rx="10" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.5"/>
+    <text class="h2" x="14" y="24" fill="#be185d">3. FK 模型 (Frenkel-Kontorova)</text>
+    <!-- Horizontal spring chain linking atoms! -->
+    <g stroke="#db2777" stroke-width="2" fill="none">
+      <path d="M 52 82 l 7 -6 l 7 12 l 7 -12 l 7 12 l 7 -6"/>
+      <path d="M 105 82 l 7 -6 l 7 12 l 7 -12 l 7 12 l 7 -6"/>
+      <path d="M 158 82 l 7 -6 l 7 12 l 7 -12 l 7 12 l 7 -6"/>
+      <path d="M 211 82 l 7 -6 l 7 12 l 7 -12 l 7 6"/>
+    </g>
+    <circle cx="46" cy="82" r="7" fill="#db2777"/>
+    <circle cx="99" cy="82" r="7" fill="#db2777"/>
+    <circle cx="152" cy="82" r="7" fill="#db2777"/>
+    <circle cx="205" cy="82" r="7" fill="#db2777"/>
+    <circle cx="246" cy="82" r="7" fill="#db2777"/>
+    <!-- Periodic sine wave potential -->
+    <path d="M 24 114 Q 42 100 60 114 T 96 114 T 132 114 T 168 114 T 204 114 T 240 114" fill="none" stroke="#d97706" stroke-width="2.2"/>
+    <text class="body" x="14" y="144" fill="#9d174d">• 原子间用**弹簧连成一维链**!</text>
+    <text class="body" x="14" y="164" fill="#9d174d">• 在周期势场中滑动(可描述公度相变)</text>
+  </g>
+</svg>

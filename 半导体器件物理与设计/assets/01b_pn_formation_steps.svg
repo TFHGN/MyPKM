@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="3360" height="1860">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .h1 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .h2 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #475569; }
+      .lbl { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12.5px; font-weight: 600; fill: #1e293b; }
+      .small { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11.5px; fill: #334155; }
+      .pbg { fill: #fdf2f8; stroke: #ec4899; stroke-width: 1.5; }
+      .nbg { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; }
+      .dep { fill: #fef9c3; stroke: #eab308; stroke-width: 2; stroke-dasharray: 5 3; }
+      .ion-neg { fill: #fecdd3; stroke: #be123c; stroke-width: 1.5; rx: 4; }
+      .ion-pos { fill: #bfdbfe; stroke: #1d4ed8; stroke-width: 1.5; rx: 4; }
+      .hole { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; }
+      .elec { fill: #2563eb; stroke: #ffffff; stroke-width: 1.2; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1120" height="620"/>
+
+  <!-- Top Legend Bar -->
+  <rect class="card" x="16" y="14" width="1088" height="54"/>
+  <text class="h1" x="32" y="46">四格连环画看懂 PN 结：先认清谁「钉死不动」、谁「到处乱跑」</text>
+  <!-- Legend items -->
+  <g transform="translate(530, 26)">
+    <rect class="ion-neg" x="0" y="2" width="22" height="22"/>
+    <text x="11" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#be123c">−</text>
+    <text class="small" x="28" y="18">钉死的负离子(B⁻)</text>
+
+    <rect class="ion-pos" x="138" y="2" width="22" height="22"/>
+    <text x="149" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">+</text>
+    <text class="small" x="166" y="18">钉死的正离子(P⁺)</text>
+
+    <circle class="hole" cx="294" cy="13" r="8"/>
+    <text x="294" y="17" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">+</text>
+    <text class="small" x="308" y="18">会跑的空穴</text>
+
+    <circle class="elec" cx="394" cy="13" r="8"/>
+    <text x="394" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">−</text>
+    <text class="small" x="408" y="18">会跑的自由电子</text>
+  </g>
+
+  <!-- ==================== STEP 1 (Top-Left) ==================== -->
+  <rect class="card" x="16" y="82" width="536" height="252"/>
+  <text class="h2" x="34" y="108" fill="#0369a1">第 1 步：刚拼在一起 (t = 0) —— 各过各的，各自电中性</text>
+  <text class="sub" x="34" y="128">同一块单晶硅里：左半边掺成 P，右半边掺成 N，交界处就是“结(Junction)”</text>
+
+  <!-- P & N boxes -->
+  <rect class="pbg" x="44" y="144" width="240" height="126"/>
+  <rect class="nbg" x="284" y="144" width="240" height="126"/>
+  <line x1="284" y1="138" x2="284" y2="276" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+  <!-- Fixed ions + paired mobile carriers in P (4 cols x 2 rows) -->
+  <g font-family="sans-serif" font-weight="700" text-anchor="middle">
+    <!-- Row 1 P -->
+    <rect class="ion-neg" x="62" y="162" width="22" height="22"/><text x="73" y="178" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="94" cy="166" r="7"/><text x="94" y="170" fill="#dc2626" font-size="10">+</text>
+
+    <rect class="ion-neg" x="122" y="162" width="22" height="22"/><text x="133" y="178" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="154" cy="166" r="7"/><text x="154" y="170" fill="#dc2626" font-size="10">+</text>
+
+    <rect class="ion-neg" x="182" y="162" width="22" height="22"/><text x="193" y="178" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="214" cy="166" r="7"/><text x="214" y="170" fill="#dc2626" font-size="10">+</text>
+
+    <rect class="ion-neg" x="242" y="162" width="22" height="22"/><text x="253" y="178" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="272" cy="166" r="7"/><text x="272" y="170" fill="#dc2626" font-size="10">+</text>
+
+    <!-- Row 2 P -->
+    <rect class="ion-neg" x="62" y="218" width="22" height="22"/><text x="73" y="234" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="94" cy="222" r="7"/><text x="94" y="226" fill="#dc2626" font-size="10">+</text>
+
+    <rect class="ion-neg" x="122" y="218" width="22" height="22"/><text x="133" y="234" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="154" cy="222" r="7"/><text x="154" y="226" fill="#dc2626" font-size="10">+</text>
+
+    <rect class="ion-neg" x="182" y="218" width="22" height="22"/><text x="193" y="234" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="214" cy="222" r="7"/><text x="214" y="226" fill="#dc2626" font-size="10">+</text>
+
+    <rect class="ion-neg" x="242" y="218" width="22" height="22"/><text x="253" y="234" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="272" cy="222" r="7"/><text x="272" y="226" fill="#dc2626" font-size="10">+</text>
+
+    <!-- Row 1 N -->
+    <rect class="ion-pos" x="302" y="162" width="22" height="22"/><text x="313" y="178" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="294" cy="166" r="7"/><text x="294" y="170" fill="#fff" font-size="11">−</text>
+
+    <rect class="ion-pos" x="362" y="162" width="22" height="22"/><text x="373" y="178" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="354" cy="166" r="7"/><text x="354" y="170" fill="#fff" font-size="11">−</text>
+
+    <rect class="ion-pos" x="422" y="162" width="22" height="22"/><text x="433" y="178" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="414" cy="166" r="7"/><text x="414" y="170" fill="#fff" font-size="11">−</text>
+
+    <rect class="ion-pos" x="482" y="162" width="22" height="22"/><text x="493" y="178" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="474" cy="166" r="7"/><text x="474" y="170" fill="#fff" font-size="11">−</text>
+
+    <!-- Row 2 N -->
+    <rect class="ion-pos" x="302" y="218" width="22" height="22"/><text x="313" y="234" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="294" cy="222" r="7"/><text x="294" y="226" fill="#fff" font-size="11">−</text>
+
+    <rect class="ion-pos" x="362" y="218" width="22" height="22"/><text x="373" y="234" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="354" cy="222" r="7"/><text x="354" y="226" fill="#fff" font-size="11">−</text>
+
+    <rect class="ion-pos" x="422" y="218" width="22" height="22"/><text x="433" y="234" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="414" cy="222" r="7"/><text x="414" y="226" fill="#fff" font-size="11">−</text>
+
+    <rect class="ion-pos" x="482" y="218" width="22" height="22"/><text x="493" y="234" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="474" cy="222" r="7"/><text x="474" y="226" fill="#fff" font-size="11">−</text>
+  </g>
+  <text class="lbl" x="80" y="294" fill="#be185d">P 区：8个[−]配8个空穴 (中性)</text>
+  <text class="lbl" x="308" y="294" fill="#1d4ed8">N 区：8个[+]配8个电子 (中性)</text>
+  <text class="small" x="34" y="318" fill="#475569">关键：方块是钉在晶格里的原子核，跑不了；小圆球才是能到处跑的载流子！</text>
+
+  <!-- ==================== STEP 2 (Top-Right) ==================== -->
+  <rect class="card" x="568" y="82" width="536" height="252"/>
+  <text class="h2" x="586" y="108" fill="#d97706">第 2 步：一撤隔墙 —— 边界的载流子互相冲过去“抵消”！</text>
+  <text class="sub" x="586" y="128">浓度差驱动扩散：空穴往右挤，电子往左挤，一见面就填坑复合消失</text>
+
+  <rect class="pbg" x="596" y="144" width="240" height="126"/>
+  <rect class="nbg" x="836" y="144" width="240" height="126"/>
+  <line x1="836" y1="144" x2="836" y2="270" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Left outer intact -->
+  <g font-family="sans-serif" font-weight="700" text-anchor="middle">
+    <rect class="ion-neg" x="614" y="162" width="22" height="22"/><text x="625" y="178" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="646" cy="166" r="7"/><text x="646" y="170" fill="#dc2626" font-size="10">+</text>
+    <rect class="ion-neg" x="674" y="162" width="22" height="22"/><text x="685" y="178" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="706" cy="166" r="7"/><text x="706" y="170" fill="#dc2626" font-size="10">+</text>
+
+    <rect class="ion-neg" x="614" y="218" width="22" height="22"/><text x="625" y="234" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="646" cy="222" r="7"/><text x="646" y="226" fill="#dc2626" font-size="10">+</text>
+    <rect class="ion-neg" x="674" y="218" width="22" height="22"/><text x="685" y="234" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="706" cy="222" r="7"/><text x="706" y="226" fill="#dc2626" font-size="10">+</text>
+
+    <!-- Middle P fixed ions left behind -->
+    <rect class="ion-neg" x="734" y="162" width="22" height="22"/><text x="745" y="178" fill="#be123c" font-size="14">−</text>
+    <rect class="ion-neg" x="794" y="162" width="22" height="22"/><text x="805" y="178" fill="#be123c" font-size="14">−</text>
+    <rect class="ion-neg" x="734" y="218" width="22" height="22"/><text x="745" y="234" fill="#be123c" font-size="14">−</text>
+    <rect class="ion-neg" x="794" y="218" width="22" height="22"/><text x="805" y="234" fill="#be123c" font-size="14">−</text>
+
+    <!-- Middle N fixed ions left behind -->
+    <rect class="ion-pos" x="854" y="162" width="22" height="22"/><text x="865" y="178" fill="#1d4ed8" font-size="14">+</text>
+    <rect class="ion-pos" x="914" y="162" width="22" height="22"/><text x="925" y="178" fill="#1d4ed8" font-size="14">+</text>
+    <rect class="ion-pos" x="854" y="218" width="22" height="22"/><text x="865" y="234" fill="#1d4ed8" font-size="14">+</text>
+    <rect class="ion-pos" x="914" y="218" width="22" height="22"/><text x="925" y="234" fill="#1d4ed8" font-size="14">+</text>
+
+    <!-- Right outer intact -->
+    <rect class="ion-pos" x="974" y="162" width="22" height="22"/><text x="985" y="178" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="966" cy="166" r="7"/><text x="966" y="170" fill="#fff" font-size="11">−</text>
+    <rect class="ion-pos" x="1034" y="162" width="22" height="22"/><text x="1045" y="178" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="1026" cy="166" r="7"/><text x="1026" y="170" fill="#fff" font-size="11">−</text>
+
+    <rect class="ion-pos" x="974" y="218" width="22" height="22"/><text x="985" y="234" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="966" cy="222" r="7"/><text x="966" y="226" fill="#fff" font-size="11">−</text>
+    <rect class="ion-pos" x="1034" y="218" width="22" height="22"/><text x="1045" y="234" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="1026" cy="222" r="7"/><text x="1026" y="226" fill="#fff" font-size="11">−</text>
+  </g>
+
+  <!-- Animated colliding hole and electron in center -->
+  <circle class="hole" cx="775" cy="198" r="8">
+    <animate attributeName="cx" values="748;830;830" keyTimes="0;0.7;1" dur="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;0" keyTimes="0;0.75;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="elec" cx="895" cy="198" r="8">
+    <animate attributeName="cx" values="924;842;842" keyTimes="0;0.7;1" dur="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;0" keyTimes="0;0.75;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <line x1="752" y1="198" x2="816" y2="198" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <line x1="920" y1="198" x2="856" y2="198" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text class="lbl" x="802" y="186" fill="#b45309">复合消失!</text>
+
+  <text class="lbl" x="596" y="294" fill="#dc2626">空穴向右扩散 →</text>
+  <text class="lbl" x="936" y="294" fill="#2563eb">← 电子向左扩散</text>
+  <text class="small" x="586" y="318" fill="#475569">电子跳进空穴里补成完整共价键 → 两个可动载流子双双消失（只留下背后的固定方块）！</text>
+
+  <!-- ==================== STEP 3 (Bottom-Left) ==================== -->
+  <rect class="card" x="16" y="350" width="536" height="254"/>
+  <text class="h2" x="34" y="376" fill="#b45309">第 3 步：「耗尽层」诞生！—— 可动载流子耗光，裸出固定离子</text>
+  <text class="sub" x="34" y="396">为什么叫耗尽层？因为中间这一段能导电的自由电子和空穴全“耗尽”了！</text>
+
+  <rect class="pbg" x="44" y="412" width="128" height="126"/>
+  <rect class="dep" x="172" y="412" width="224" height="126"/>
+  <rect class="nbg" x="396" y="412" width="128" height="126"/>
+  <line x1="284" y1="412" x2="284" y2="538" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <g font-family="sans-serif" font-weight="700" text-anchor="middle">
+    <!-- Left neutral P -->
+    <rect class="ion-neg" x="60" y="430" width="22" height="22"/><text x="71" y="446" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="92" cy="434" r="7"/><text x="92" y="438" fill="#dc2626" font-size="10">+</text>
+    <rect class="ion-neg" x="114" y="430" width="22" height="22"/><text x="125" y="446" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="146" cy="434" r="7"/><text x="146" y="438" fill="#dc2626" font-size="10">+</text>
+    <rect class="ion-neg" x="60" y="486" width="22" height="22"/><text x="71" y="502" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="92" cy="490" r="7"/><text x="92" y="494" fill="#dc2626" font-size="10">+</text>
+    <rect class="ion-neg" x="114" y="486" width="22" height="22"/><text x="125" y="502" fill="#be123c" font-size="14">−</text>
+    <circle class="hole" cx="146" cy="490" r="7"/><text x="146" y="494" fill="#dc2626" font-size="10">+</text>
+
+    <!-- Depletion bare fixed ions ONLY! -->
+    <rect class="ion-neg" x="190" y="430" width="24" height="24"/><text x="202" y="447" fill="#be123c" font-size="15">−</text>
+    <rect class="ion-neg" x="242" y="430" width="24" height="24"/><text x="254" y="447" fill="#be123c" font-size="15">−</text>
+    <rect class="ion-neg" x="190" y="486" width="24" height="24"/><text x="202" y="503" fill="#be123c" font-size="15">−</text>
+    <rect class="ion-neg" x="242" y="486" width="24" height="24"/><text x="254" y="503" fill="#be123c" font-size="15">−</text>
+
+    <rect class="ion-pos" x="302" y="430" width="24" height="24"/><text x="314" y="447" fill="#1d4ed8" font-size="15">+</text>
+    <rect class="ion-pos" x="354" y="430" width="24" height="24"/><text x="366" y="447" fill="#1d4ed8" font-size="15">+</text>
+    <rect class="ion-pos" x="302" y="486" width="24" height="24"/><text x="314" y="503" fill="#1d4ed8" font-size="15">+</text>
+    <rect class="ion-pos" x="354" y="486" width="24" height="24"/><text x="366" y="503" fill="#1d4ed8" font-size="15">+</text>
+
+    <!-- Right neutral N -->
+    <rect class="ion-pos" x="422" y="430" width="22" height="22"/><text x="433" y="446" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="414" cy="434" r="7"/><text x="414" y="438" fill="#fff" font-size="11">−</text>
+    <rect class="ion-pos" x="476" y="430" width="22" height="22"/><text x="487" y="446" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="468" cy="434" r="7"/><text x="468" y="438" fill="#fff" font-size="11">−</text>
+    <rect class="ion-pos" x="422" y="486" width="22" height="22"/><text x="433" y="502" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="414" cy="490" r="7"/><text x="414" y="494" fill="#fff" font-size="11">−</text>
+    <rect class="ion-pos" x="476" y="486" width="22" height="22"/><text x="487" y="502" fill="#1d4ed8" font-size="14">+</text>
+    <circle class="elec" cx="468" cy="490" r="7"/><text x="468" y="494" fill="#fff" font-size="11">−</text>
+  </g>
+
+  <text class="lbl" x="192" y="474" fill="#a16207">← 耗尽层 / 空间电荷区 (一堵绝缘墙) →</text>
+  <text class="small" x="34" y="560" fill="#0f172a">• 叫「耗尽层」：从载流子角度——能动的电子和空穴全被耗尽了，没法导电。</text>
+  <text class="small" x="34" y="580" fill="#0f172a">• 叫「空间电荷区」：从净电荷角度——裸出左负[−]、右正[+]两排净电荷！</text>
+  <text class="small" x="34" y="596" fill="#64748b">(外面的左右两块还是正负配对、电中性的，所以叫 P 中性区 / N 中性区)</text>
+
+  <!-- ==================== STEP 4 (Bottom-Right) ==================== -->
+  <rect class="card" x="568" y="350" width="536" height="254"/>
+  <text class="h2" x="586" y="376" fill="#059669">第 4 步：自锁平衡！—— 保安电场拦住大部队，厚度定格</text>
+  <text class="sub" x="586" y="396">为什么不会一直扩散下去？裸出来的左[−]右[+]自己建起了一道“拦路电场”！</text>
+
+  <rect class="pbg" x="596" y="412" width="128" height="126"/>
+  <rect class="dep" x="724" y="412" width="224" height="126"/>
+  <rect class="nbg" x="948" y="412" width="128" height="126"/>
+
+  <!-- Big Internal Electric Field arrows N -> P -->
+  <line x1="924" y1="452" x2="752" y2="452" stroke="#d97706" stroke-width="3.5" marker-end="url(#arr-amber)"/>
+  <line x1="924" y1="496" x2="752" y2="496" stroke="#d97706" stroke-width="3.5" marker-end="url(#arr-amber)"/>
+  <rect x="772" y="460" width="136" height="26" rx="5" fill="#fef3c7" stroke="#d97706"/>
+  <text class="lbl" x="782" y="478" fill="#b45309">内建电场 E (N → P)</text>
+
+  <!-- Hole tries to cross right, gets bounced back left! -->
+  <circle class="hole" cx="695" cy="452" r="8">
+    <animate attributeName="cx" values="665;734;665" keyTimes="0;0.45;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <text class="small" x="606" y="438" fill="#dc2626">空穴(+)想向右</text>
+  <text class="small" x="606" y="484" fill="#b45309">被电场推回左!</text>
+
+  <!-- Electron tries to cross left, gets bounced back right! -->
+  <circle class="elec" cx="975" cy="496" r="8">
+    <animate attributeName="cx" values="1010;938;1010" keyTimes="0;0.45;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <text class="small" x="958" y="438" fill="#2563eb">电子(−)想向左</text>
+  <text class="small" x="958" y="484" fill="#b45309">被电场推回右!</text>
+
+  <!-- Bottom summary connecting forward/reverse bias -->
+  <rect x="586" y="548" width="500" height="46" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+  <text class="lbl" x="598" y="568" fill="#065f46">一秒通透正偏/反偏：中间就是这堵“没载流子的绝缘墙”！</text>
+  <text class="small" x="598" y="586" fill="#047857">• 正偏(P+ N−)：把两边载流子硬推进去挤塌墙 → 导通  |  反偏(P− N+)：把两边载流子扯更远拉厚墙 → 截止</text>
+</svg>

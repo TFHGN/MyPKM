@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="3000" height="1980">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.8; rx: 14; }
+      .h1 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .h2 { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 15.5px; font-weight: 700; fill: #0f172a; }
+      .body { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13.5px; fill: #334155; }
+      .bold { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+      .math { font-family: "Times New Roman", serif; font-size: 15.5px; font-style: italic; font-weight: 700; fill: #0f172a; }
+      .pos { fill: #fecdd3; stroke: #dc2626; stroke-width: 1.8; }
+      .neg { fill: #bfdbfe; stroke: #2563eb; stroke-width: 1.8; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1000" height="660"/>
+
+  <!-- ==================== ROW 1: Uniform Stretch vs Bending on Centrosymmetric Crystal ==================== -->
+  <rect class="card" x="20" y="18" width="960" height="296"/>
+  <text class="h1" x="40" y="48">一、中心对称晶体为什么「均匀拉不发电，一掰弯就发电」？（挠曲电本质）</text>
+
+  <!-- Left: Uniform stretch (Still symmetric -> P = 0!) -->
+  <g transform="translate(40, 68)">
+    <rect x="0" y="0" width="435" height="228" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text class="h2" x="16" y="26" fill="#b91c1c">1. 均匀拉伸：梯度 ∂ε/∂z = 0 → 依然对称，P = 0!</text>
+    <!-- Stretched symmetric rectangle -->
+    <rect x="116" y="64" width="198" height="72" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+    <line x1="215" y1="64" x2="215" y2="136" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <!-- 4 corner neg + center pos -->
+    <circle class="neg" cx="116" cy="64" r="9"/><circle class="neg" cx="314" cy="64" r="9"/>
+    <circle class="neg" cx="116" cy="136" r="9"/><circle class="neg" cx="314" cy="136" r="9"/>
+    <circle class="pos" cx="215" cy="100" r="11"/><text x="215" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">+</text>
+    <!-- Uniform pull arrows -->
+    <line x1="94" y1="100" x2="52" y2="100" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+    <line x1="336" y1="100" x2="378" y2="100" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+    <text class="bold" x="18" y="176" fill="#991b1b">上边和下边拉得一样长 → 长方形仍然中心对称</text>
+    <text class="body" x="18" y="202" fill="#7f1d1d">正负电荷重心死死重合 → 无压电，且无挠曲电 (P = 0)</text>
+  </g>
+
+  <!-- Right: Pure Bending (Trapezoid breaks symmetry -> P != 0!) -->
+  <g transform="translate(505, 68)">
+    <rect x="0" y="0" width="455" height="228" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+    <text class="h2" x="16" y="26" fill="#047857">2. 纯弯曲：上拉下压 → 梯度 ∂ε/∂z ≠ 0 → 打破对称!</text>
+    <!-- Trapezoid (wider on top, narrower on bottom) -->
+    <polygon points="100,62 340,62 292,138 148,138" fill="#ffffff" stroke="#059669" stroke-width="2.2"/>
+    <circle class="neg" cx="100" cy="62" r="9"/><circle class="neg" cx="340" cy="62" r="9"/>
+    <circle class="neg" cx="148" cy="138" r="9"/><circle class="neg" cx="292" cy="138" r="9"/>
+    <!-- Center + squeezed upward toward wider space! -->
+    <circle class="pos" cx="220" cy="86" r="11"/><text x="220" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">+</text>
+    <!-- Dipole arrow pointing up -->
+    <line x1="220" y1="118" x2="220" y2="98" stroke="#d97706" stroke-width="3" marker-end="url(#arr-amber)"/>
+    <text class="bold" x="242" y="106" fill="#b45309">P_z ≠ 0 !</text>
+    <text class="body" x="352" y="68" fill="#dc2626">上表面拉长</text>
+    <text class="body" x="304" y="142" fill="#2563eb">下表面压短</text>
+    <text class="bold" x="18" y="176" fill="#065f46">变成「上宽下窄梯形」→ 正负电荷重心错开生电！</text>
+    <text class="body" x="18" y="202" fill="#047857">所有非导电材料都有挠曲电！不受温度限制、无需外加电压</text>
+  </g>
+
+  <!-- ==================== ROW 2: Total Polarization Formula & Q21 Neutral Plane Trap ==================== -->
+  <rect class="card" x="20" y="332" width="960" height="310"/>
+  <text class="h1" x="40" y="362">二、三大极化来源公式（习题 4 &amp; 10(2)） + 弯曲薄膜「中性面陷阱」（习题 21！）</text>
+
+  <!-- Left: 3 Polarization Sources (Kogan 1964) -->
+  <g transform="translate(40, 382)">
+    <rect x="0" y="0" width="455" height="240" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text class="h2" x="16" y="26" fill="#1d4ed8">1. 非均匀变形介电体的总电极化 P（P49）</text>
+    <rect x="16" y="42" width="423" height="46" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text class="math" x="36" y="71" fill="#1e40af">P_i  =  k_ij^e E_j  +  d_ijk ε_jk  +  μ_ijkl (∂ε_kl / ∂x_j)</text>
+    <text class="bold" x="20" y="114" fill="#0f172a">P 由三个场量决定（填空 10(2) 直接默写！）：</text>
+    <text class="body" x="24" y="138">① <tspan font-weight="700" fill="#1d4ed8">电场 E</tspan>（普通介电极化）</text>
+    <text class="body" x="24" y="160">② <tspan font-weight="700" fill="#047857">应变 ε</tspan>（压电效应，中心对称材料为 0）</text>
+    <text class="body" x="24" y="182">③ <tspan font-weight="700" fill="#c2410c">应变梯度 ∇ε</tspan>（挠曲电效应，所有绝缘体都有！）</text>
+    <text class="body" x="20" y="216" fill="#475569">增强挠曲电 5 招：高弹性/介电、小尺寸、非对称形、优占比、软材料</text>
+  </g>
+
+  <!-- Right: Q21 Neutral Plane Trap -->
+  <g transform="translate(515, 382)">
+    <rect x="0" y="0" width="445" height="240" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
+    <text class="h2" x="16" y="26" fill="#a16207">2. 习题 21 大坑：中性面 ε = 0，为什么 P_z ≠ 0？！</text>
+
+    <!-- Plot of epsilon_xx(z) = -kappa * z vs z -->
+    <g transform="translate(22, 46)">
+      <line x1="88" y1="126" x2="88" y2="8" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+      <line x1="16" y1="68" x2="162" y2="68" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+      <text class="math" x="96" y="16">z</text><text class="math" x="148" y="84">ε_xx</text>
+      <!-- Linear line epsilon_xx = -kappa * z -->
+      <line x1="36" y1="22" x2="140" y2="114" stroke="#dc2626" stroke-width="3"/>
+      <circle cx="88" cy="68" r="4.5" fill="#0f172a"/>
+      <text class="body" x="18" y="146" fill="#b91c1c" font-size="12">ε_xx(z) = −κz (过原点直线)</text>
+    </g>
+
+    <!-- Derivative explanation -->
+    <text class="bold" x="200" y="72" fill="#854d0e">求导看斜率(应变梯度)：</text>
+    <text class="math" x="200" y="98" fill="#dc2626">∂ε_xx / ∂z = −κ (常数!)</text>
+    <text class="body" x="200" y="126" fill="#334155">中性面 z = 0 处虽然 ε = 0，</text>
+    <text class="bold" x="200" y="148" fill="#b45309">但直线的斜率依然是 −κ ！</text>
+    <rect x="200" y="162" width="230" height="62" rx="8" fill="#ffffff" stroke="#fde047"/>
+    <text class="bold" x="210" y="186" fill="#047857">中性面 = 上表面：P_z = −μκ</text>
+    <text class="body" x="210" y="210" fill="#475569">P_z = −8.0 nC/m × 200 = −1.6 μC/m²</text>
+  </g>
+</svg>
